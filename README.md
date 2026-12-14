@@ -24,7 +24,7 @@ De site wordt bij elke push automatisch gegenereerd (`build/build.php` rendert d
 2. Settings, Pages, Source: **GitHub Actions**.
 3. Push naar `main` (of start de workflow "Deploy to GitHub Pages" handmatig). De link staat daarna bij Settings, Pages.
 
-Op Pages is er geen PHP-backend. Daarom: de demo's draaien volledig in de browser (kanban bewaart in localStorage) en het contactformulier opent het mailprogramma van de bezoeker. Wil je dat berichten direct binnenkomen, maak dan een gratis formulier bij [Formspree](https://formspree.io) en zet de URL in `contact_endpoint` in `data/profile.json`.
+Op Pages is er geen PHP-backend. Daarom draaien de demo's volledig in de browser (kanban bewaart in localStorage). Het contactformulier verstuurt via [FormSubmit](https://formsubmit.co) (`contact_endpoint` in `data/profile.json`) een e-mail naar het adres in `profile.json`. Bij de allereerste verzending stuurt FormSubmit een bevestigingsmail; klik daarin op activeren, daarna komen alle berichten binnen. Lukt versturen niet, dan opent het mailprogramma van de bezoeker als terugval. Wissel naar Formspree door een andere URL in `contact_endpoint` te zetten, of laat hem leeg voor alleen de mail-terugval.
 
 ## Lokaal starten (met PHP)
 Vereist PHP 8.1+ en internet (Tailwind, Bootstrap en lettertypen komen via CDN).

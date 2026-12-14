@@ -135,16 +135,27 @@
             const { mode, contact } = window.APP;
             if (mode === 'static') {
                 const f = Object.fromEntries(new FormData(form));
-                if (contact.endpoint) {
-                    // Formspree (or compatible) endpoint set in data/profile.json
-                    const r = await fetch(contact.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name: f.name, email: f.email, message: f.message }) });
-                    if (!r.ok) throw new Error('send');
-                    toast(window.APP.i18n.ok);
-                } else if (contact.email) {
-                    // No backend on GitHub Pages: hand the message to the visitor's mail app
+                const mailApp = () => {
+                    // Fallback without backend: hand the message to the visitor's mail app
                     const body = `${f.message}\n\n- ${f.name} (${f.email})`;
                     location.href = `mailto:${contact.email}?subject=${encodeURIComponent('Portfolio: ' + f.name)}&body=${encodeURIComponent(body)}`;
                     toast(window.APP.i18n.mailto);
+                };
+                if (contact.endpoint) {
+                    // Form service (FormSubmit/Formspree, set in data/profile.json) mails the message to the portfolio owner
+                    try {
+                        const r = await fetch(contact.endpoint, {
+                            method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                            body: JSON.stringify({ name: f.name, email: f.email, message: f.message, _subject: 'Portfolio: bericht van ' + f.name, _captcha: 'false' }),
+                        });
+                        if (!r.ok) throw new Error('send');
+                        toast(window.APP.i18n.ok);
+                    } catch (e) {
+                        if (!contact.email) throw e;
+                        mailApp();
+                    }
+                } else if (contact.email) {
+                    mailApp();
                 } else throw new Error('no_target');
                 form.reset();
                 form.classList.remove('was-validated');
