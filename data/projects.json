@@ -1,0 +1,161 @@
+[
+  {
+    "id": "vacature-match",
+    "category": "automation",
+    "year": "2026",
+    "ai": true,
+    "demo": "demos/match/",
+    "title": {
+      "nl": "Vacature-match",
+      "en": "Vacancy match"
+    },
+    "summary": {
+      "nl": "Plak een vacature en zie direct welke technologieën ik beheers, en wat nog ontbreekt.",
+      "en": "Paste a vacancy and instantly see which technologies I know, and what's still missing."
+    },
+    "description": {
+      "nl": "PHP-API die een vacaturetekst vergelijkt met mijn skill-lijst uit JSON. Toont eerlijk ook de technologieën die ik nog niet heb. Gebouwd met AI-assisted coding als demo-project.",
+      "en": "PHP API that compares a vacancy text with my JSON skill list. Honestly shows the technologies I don't have yet. Built with AI-assisted coding as a demo project."
+    },
+    "tags": [
+      "PHP",
+      "JSON",
+      "JavaScript"
+    ],
+    "icon": "bi-bullseye",
+    "link": "",
+    "repo": ""
+  },
+  {
+    "id": "woning-dashboard-demo",
+    "category": "web",
+    "year": "2026",
+    "ai": true,
+    "demo": "demos/dashboard/",
+    "title": {
+      "nl": "Woningdashboard (demo)",
+      "en": "Listings dashboard (demo)"
+    },
+    "summary": {
+      "nl": "Interactief dashboard met filters, KPI's, grafiekjes en sorteerbare tabel op voorbeelddata.",
+      "en": "Interactive dashboard with filters, KPIs, charts and a sortable table on sample data."
+    },
+    "description": {
+      "nl": "Demo met verzonnen voorbeelddata (geen echte woningen), geaggregeerd door een PHP-API. Geïnspireerd op het type werk dat ik bij Treehouse deed. Gebouwd met AI-assisted coding.",
+      "en": "Demo with made-up sample data (no real listings), aggregated by a PHP API. Inspired by the kind of work I did at Treehouse. Built with AI-assisted coding."
+    },
+    "tags": [
+      "PHP",
+      "JSON",
+      "JavaScript",
+      "Bootstrap"
+    ],
+    "icon": "bi-bar-chart-line",
+    "link": "",
+    "repo": ""
+  },
+  {
+    "id": "kanban-bord",
+    "category": "web",
+    "year": "2026",
+    "ai": true,
+    "demo": "demos/kanban/",
+    "title": {
+      "nl": "Kanban-bord",
+      "en": "Kanban board"
+    },
+    "summary": {
+      "nl": "Taken slepen tussen kolommen, met een eigen PHP REST-API.",
+      "en": "Drag tasks between columns, with a custom PHP REST API."
+    },
+    "description": {
+      "nl": "Drag & drop taakbord met toetsenbord-alternatief. Backend in PHP met JSON, per bezoeker een eigen sessie. Gebouwd met AI-assisted coding.",
+      "en": "Drag & drop task board with keyboard alternative. PHP backend with JSON, one session per visitor. Built with AI-assisted coding."
+    },
+    "tags": [
+      "PHP",
+      "REST",
+      "JavaScript",
+      "Tailwind CSS"
+    ],
+    "icon": "bi-kanban",
+    "link": "",
+    "repo": ""
+  },
+  {
+    "id": "woning-scraper",
+    "category": "automation",
+    "year": "2026",
+    "title": {
+      "nl": "Woningplatform-scraper",
+      "en": "Housing platform scraper"
+    },
+    "summary": {
+      "nl": "Webscraping van vijf woningplatformen, gebouwd tijdens mijn werk bij Treehouse.",
+      "en": "Web scraping of five housing platforms, built during my job at Treehouse."
+    },
+    "description": {
+      "nl": "Een scraper die woningen verzamelt van Huurwoningen, Pararius, Rent a Roof, Immomio en Toitpourtoit, zodat ze op één plek bekeken kunnen worden.",
+      "en": "A scraper that collects listings from Huurwoningen, Pararius, Rent a Roof, Immomio and Toitpourtoit so they can be viewed in one place."
+    },
+    "tags": [
+      "Webscraping",
+      "Automatisering"
+    ],
+    "icon": "bi-robot",
+    "link": "",
+    "repo": ""
+  },
+  {
+    "id": "twig-dashboard",
+    "category": "web",
+    "year": "2026",
+    "title": {
+      "nl": "Woningdashboard (Twig)",
+      "en": "Listings dashboard (Twig)"
+    },
+    "summary": {
+      "nl": "Dashboard waarin gebruikers hun verzamelde woningen per gebruiker terugzien.",
+      "en": "Dashboard where users see their collected listings per user."
+    },
+    "description": {
+      "nl": "Een dashboard in Twig dat de gescrapete woningen toont, gefilterd per gebruiker. Onderdeel van mijn werk bij Treehouse.",
+      "en": "A Twig dashboard showing the scraped listings, filtered per user. Part of my work at Treehouse."
+    },
+    "tags": [
+      "Twig",
+      "Dashboard",
+      "Webapplicatie"
+    ],
+    "icon": "bi-speedometer2",
+    "link": "",
+    "repo": ""
+  },
+  {
+    "id": "portfolio-site",
+    "category": "web",
+    "year": "2026",
+    "title": {
+      "nl": "Deze portfolio-website",
+      "en": "This portfolio website"
+    },
+    "summary": {
+      "nl": "Dynamische portfolio met PHP, JSON-data, Tailwind CSS en Bootstrap.",
+      "en": "Dynamic portfolio built with PHP, JSON data, Tailwind CSS and Bootstrap."
+    },
+    "description": {
+      "nl": "Alle content komt uit JSON-bestanden en wordt door PHP gerenderd. Met tweetaligheid (NL/EN), dark mode, projectfilter, modal met API-data en een beveiligd contactformulier (CSRF, honeypot, rate limiting).",
+      "en": "All content comes from JSON files rendered by PHP. Includes bilingual support (NL/EN), dark mode, project filter, modal with API data and a secured contact form (CSRF, honeypot, rate limiting)."
+    },
+    "tags": [
+      "PHP",
+      "JSON",
+      "Tailwind CSS",
+      "Bootstrap",
+      "JavaScript"
+    ],
+    "icon": "bi-window-desktop",
+    "link": "",
+    "repo": ""
+  }
+]

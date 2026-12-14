@@ -1,0 +1,61 @@
+[
+  {
+    "period": "2026",
+    "title": {
+      "nl": "Junior Software Developer",
+      "en": "Junior Software Developer"
+    },
+    "org": "Treehouse, Rotterdam",
+    "type": "dev",
+    "points": {
+      "nl": [
+        "Automatisch woningaanbod verzamelen en actualiseren via webscraping van Huurwoningen, Pararius, Rent a Roof, Immomio en Toitpourtoit.",
+        "Interactief dashboard ontwikkeld met Twig dat per gebruiker inzicht geeft in het aantal gescrapete woningen.",
+        "Data inzichtelijk gemaakt ter ondersteuning van beheer en monitoring van scrapingactiviteiten."
+      ],
+      "en": [
+        "Automatically collected and updated housing listings via web scraping of Huurwoningen, Pararius, Rent a Roof, Immomio and Toitpourtoit.",
+        "Developed an interactive Twig dashboard giving per-user insight into the number of scraped listings.",
+        "Made data insightful to support management and monitoring of scraping activity."
+      ]
+    }
+  },
+  {
+    "period": "2021 – 2026",
+    "title": {
+      "nl": "Vulploeg medewerker",
+      "en": "Stocking team member"
+    },
+    "org": "Tuincentrum Ockenburgh",
+    "type": "work",
+    "points": {
+      "nl": [
+        "Planten aanvullen en klanten helpen bij het vinden van de juiste planten.",
+        "Leren werken met de kassa.",
+        "Uit mezelf geleerd hoe de informatiebalie werkt."
+      ],
+      "en": [
+        "Restocking plants and helping customers find the right plants.",
+        "Learned to work the cash register.",
+        "Taught myself how the info desk works."
+      ]
+    }
+  },
+  {
+    "period": "2016 – 2017",
+    "title": {
+      "nl": "Vulploeg medewerker",
+      "en": "Stocking team member"
+    },
+    "org": "Hoogvliet",
+    "type": "work",
+    "points": {
+      "nl": [
+        "Supermarkt: voorraad aanvullen en schappen op orde houden."
+      ],
+      "en": [
+        "Supermarket: restocking and keeping shelves in order."
+      ]
+    }
+  }
+]

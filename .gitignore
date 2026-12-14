@@ -1,0 +1,10 @@
+# Bezoekersberichten en rate-limit data nooit committen
+storage/*.json
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Persoonlijk CV (bevat telefoonnummer): lokaal neerzetten, niet committen
+assets/cv.pdf

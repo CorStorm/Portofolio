@@ -1,0 +1,802 @@
+[
+ {
+  "id": 1,
+  "platform": "Immomio",
+  "city": "Den Haag",
+  "type": "Tussenwoning",
+  "price": 1680,
+  "m2": 79,
+  "user": "Gebruiker A",
+  "days_ago": 11
+ },
+ {
+  "id": 2,
+  "platform": "Pararius",
+  "city": "Schiedam",
+  "type": "Appartement",
+  "price": 940,
+  "m2": 57,
+  "user": "Gebruiker A",
+  "days_ago": 7
+ },
+ {
+  "id": 3,
+  "platform": "Immomio",
+  "city": "Schiedam",
+  "type": "Appartement",
+  "price": 950,
+  "m2": 61,
+  "user": "Gebruiker B",
+  "days_ago": 20
+ },
+ {
+  "id": 4,
+  "platform": "Toitpourtoit",
+  "city": "Schiedam",
+  "type": "Appartement",
+  "price": 1140,
+  "m2": 71,
+  "user": "Gebruiker A",
+  "days_ago": 17
+ },
+ {
+  "id": 5,
+  "platform": "Immomio",
+  "city": "Delft",
+  "type": "Studio",
+  "price": 650,
+  "m2": 23,
+  "user": "Gebruiker C",
+  "days_ago": 17
+ },
+ {
+  "id": 6,
+  "platform": "Toitpourtoit",
+  "city": "Rotterdam",
+  "type": "Studio",
+  "price": 810,
+  "m2": 24,
+  "user": "Gebruiker A",
+  "days_ago": 17
+ },
+ {
+  "id": 7,
+  "platform": "Huurwoningen",
+  "city": "Schiedam",
+  "type": "Appartement",
+  "price": 1270,
+  "m2": 59,
+  "user": "Gebruiker D",
+  "days_ago": 24
+ },
+ {
+  "id": 8,
+  "platform": "Toitpourtoit",
+  "city": "Westland",
+  "type": "Tussenwoning",
+  "price": 1890,
+  "m2": 91,
+  "user": "Gebruiker B",
+  "days_ago": 25
+ },
+ {
+  "id": 9,
+  "platform": "Pararius",
+  "city": "Vlaardingen",
+  "type": "Studio",
+  "price": 630,
+  "m2": 26,
+  "user": "Gebruiker D",
+  "days_ago": 28
+ },
+ {
+  "id": 10,
+  "platform": "Immomio",
+  "city": "Vlaardingen",
+  "type": "Tussenwoning",
+  "price": 1410,
+  "m2": 117,
+  "user": "Gebruiker A",
+  "days_ago": 16
+ },
+ {
+  "id": 11,
+  "platform": "Rent a Roof",
+  "city": "Den Haag",
+  "type": "Hoekwoning",
+  "price": 1440,
+  "m2": 107,
+  "user": "Gebruiker A",
+  "days_ago": 30
+ },
+ {
+  "id": 12,
+  "platform": "Toitpourtoit",
+  "city": "Zoetermeer",
+  "type": "Appartement",
+  "price": 1240,
+  "m2": 69,
+  "user": "Gebruiker C",
+  "days_ago": 10
+ },
+ {
+  "id": 13,
+  "platform": "Immomio",
+  "city": "Schiedam",
+  "type": "Tussenwoning",
+  "price": 1630,
+  "m2": 95,
+  "user": "Gebruiker A",
+  "days_ago": 30
+ },
+ {
+  "id": 14,
+  "platform": "Huurwoningen",
+  "city": "Westland",
+  "type": "Tussenwoning",
+  "price": 1240,
+  "m2": 105,
+  "user": "Gebruiker D",
+  "days_ago": 9
+ },
+ {
+  "id": 15,
+  "platform": "Rent a Roof",
+  "city": "Vlaardingen",
+  "type": "Hoekwoning",
+  "price": 1330,
+  "m2": 105,
+  "user": "Gebruiker B",
+  "days_ago": 19
+ },
+ {
+  "id": 16,
+  "platform": "Huurwoningen",
+  "city": "Westland",
+  "type": "Appartement",
+  "price": 1040,
+  "m2": 53,
+  "user": "Gebruiker B",
+  "days_ago": 12
+ },
+ {
+  "id": 17,
+  "platform": "Immomio",
+  "city": "Zoetermeer",
+  "type": "Hoekwoning",
+  "price": 1380,
+  "m2": 105,
+  "user": "Gebruiker C",
+  "days_ago": 28
+ },
+ {
+  "id": 18,
+  "platform": "Immomio",
+  "city": "Zoetermeer",
+  "type": "Studio",
+  "price": 920,
+  "m2": 25,
+  "user": "Gebruiker D",
+  "days_ago": 11
+ },
+ {
+  "id": 19,
+  "platform": "Pararius",
+  "city": "Den Haag",
+  "type": "Hoekwoning",
+  "price": 1380,
+  "m2": 91,
+  "user": "Gebruiker B",
+  "days_ago": 0
+ },
+ {
+  "id": 20,
+  "platform": "Toitpourtoit",
+  "city": "Zoetermeer",
+  "type": "Hoekwoning",
+  "price": 1470,
+  "m2": 97,
+  "user": "Gebruiker B",
+  "days_ago": 13
+ },
+ {
+  "id": 21,
+  "platform": "Toitpourtoit",
+  "city": "Schiedam",
+  "type": "Tussenwoning",
+  "price": 1430,
+  "m2": 81,
+  "user": "Gebruiker A",
+  "days_ago": 14
+ },
+ {
+  "id": 22,
+  "platform": "Immomio",
+  "city": "Westland",
+  "type": "Hoekwoning",
+  "price": 1640,
+  "m2": 106,
+  "user": "Gebruiker D",
+  "days_ago": 1
+ },
+ {
+  "id": 23,
+  "platform": "Pararius",
+  "city": "Rotterdam",
+  "type": "Studio",
+  "price": 760,
+  "m2": 23,
+  "user": "Gebruiker A",
+  "days_ago": 3
+ },
+ {
+  "id": 24,
+  "platform": "Pararius",
+  "city": "Schiedam",
+  "type": "Appartement",
+  "price": 1220,
+  "m2": 71,
+  "user": "Gebruiker A",
+  "days_ago": 2
+ },
+ {
+  "id": 25,
+  "platform": "Immomio",
+  "city": "Schiedam",
+  "type": "Studio",
+  "price": 650,
+  "m2": 25,
+  "user": "Gebruiker C",
+  "days_ago": 19
+ },
+ {
+  "id": 26,
+  "platform": "Huurwoningen",
+  "city": "Westland",
+  "type": "Tussenwoning",
+  "price": 1280,
+  "m2": 96,
+  "user": "Gebruiker D",
+  "days_ago": 15
+ },
+ {
+  "id": 27,
+  "platform": "Huurwoningen",
+  "city": "Delft",
+  "type": "Hoekwoning",
+  "price": 1430,
+  "m2": 119,
+  "user": "Gebruiker C",
+  "days_ago": 15
+ },
+ {
+  "id": 28,
+  "platform": "Huurwoningen",
+  "city": "Schiedam",
+  "type": "Studio",
+  "price": 670,
+  "m2": 34,
+  "user": "Gebruiker C",
+  "days_ago": 4
+ },
+ {
+  "id": 29,
+  "platform": "Toitpourtoit",
+  "city": "Zoetermeer",
+  "type": "Appartement",
+  "price": 1090,
+  "m2": 63,
+  "user": "Gebruiker A",
+  "days_ago": 22
+ },
+ {
+  "id": 30,
+  "platform": "Rent a Roof",
+  "city": "Schiedam",
+  "type": "Tussenwoning",
+  "price": 1880,
+  "m2": 91,
+  "user": "Gebruiker B",
+  "days_ago": 17
+ },
+ {
+  "id": 31,
+  "platform": "Pararius",
+  "city": "Vlaardingen",
+  "type": "Tussenwoning",
+  "price": 1650,
+  "m2": 109,
+  "user": "Gebruiker B",
+  "days_ago": 25
+ },
+ {
+  "id": 32,
+  "platform": "Immomio",
+  "city": "Zoetermeer",
+  "type": "Studio",
+  "price": 870,
+  "m2": 25,
+  "user": "Gebruiker D",
+  "days_ago": 11
+ },
+ {
+  "id": 33,
+  "platform": "Rent a Roof",
+  "city": "Rotterdam",
+  "type": "Appartement",
+  "price": 1190,
+  "m2": 51,
+  "user": "Gebruiker C",
+  "days_ago": 14
+ },
+ {
+  "id": 34,
+  "platform": "Huurwoningen",
+  "city": "Delft",
+  "type": "Tussenwoning",
+  "price": 1360,
+  "m2": 85,
+  "user": "Gebruiker B",
+  "days_ago": 10
+ },
+ {
+  "id": 35,
+  "platform": "Toitpourtoit",
+  "city": "Westland",
+  "type": "Studio",
+  "price": 960,
+  "m2": 30,
+  "user": "Gebruiker A",
+  "days_ago": 15
+ },
+ {
+  "id": 36,
+  "platform": "Huurwoningen",
+  "city": "Zoetermeer",
+  "type": "Tussenwoning",
+  "price": 1820,
+  "m2": 81,
+  "user": "Gebruiker D",
+  "days_ago": 25
+ },
+ {
+  "id": 37,
+  "platform": "Pararius",
+  "city": "Westland",
+  "type": "Studio",
+  "price": 760,
+  "m2": 30,
+  "user": "Gebruiker A",
+  "days_ago": 25
+ },
+ {
+  "id": 38,
+  "platform": "Immomio",
+  "city": "Westland",
+  "type": "Hoekwoning",
+  "price": 1930,
+  "m2": 88,
+  "user": "Gebruiker B",
+  "days_ago": 5
+ },
+ {
+  "id": 39,
+  "platform": "Pararius",
+  "city": "Rotterdam",
+  "type": "Studio",
+  "price": 820,
+  "m2": 28,
+  "user": "Gebruiker B",
+  "days_ago": 19
+ },
+ {
+  "id": 40,
+  "platform": "Rent a Roof",
+  "city": "Vlaardingen",
+  "type": "Hoekwoning",
+  "price": 1440,
+  "m2": 109,
+  "user": "Gebruiker A",
+  "days_ago": 0
+ },
+ {
+  "id": 41,
+  "platform": "Pararius",
+  "city": "Schiedam",
+  "type": "Appartement",
+  "price": 1160,
+  "m2": 69,
+  "user": "Gebruiker B",
+  "days_ago": 0
+ },
+ {
+  "id": 42,
+  "platform": "Rent a Roof",
+  "city": "Den Haag",
+  "type": "Tussenwoning",
+  "price": 1570,
+  "m2": 108,
+  "user": "Gebruiker C",
+  "days_ago": 8
+ },
+ {
+  "id": 43,
+  "platform": "Pararius",
+  "city": "Zoetermeer",
+  "type": "Hoekwoning",
+  "price": 1370,
+  "m2": 118,
+  "user": "Gebruiker D",
+  "days_ago": 21
+ },
+ {
+  "id": 44,
+  "platform": "Toitpourtoit",
+  "city": "Zoetermeer",
+  "type": "Hoekwoning",
+  "price": 1420,
+  "m2": 91,
+  "user": "Gebruiker A",
+  "days_ago": 27
+ },
+ {
+  "id": 45,
+  "platform": "Pararius",
+  "city": "Zoetermeer",
+  "type": "Hoekwoning",
+  "price": 1820,
+  "m2": 120,
+  "user": "Gebruiker B",
+  "days_ago": 5
+ },
+ {
+  "id": 46,
+  "platform": "Toitpourtoit",
+  "city": "Westland",
+  "type": "Studio",
+  "price": 870,
+  "m2": 29,
+  "user": "Gebruiker C",
+  "days_ago": 21
+ },
+ {
+  "id": 47,
+  "platform": "Huurwoningen",
+  "city": "Zoetermeer",
+  "type": "Hoekwoning",
+  "price": 2040,
+  "m2": 86,
+  "user": "Gebruiker B",
+  "days_ago": 8
+ },
+ {
+  "id": 48,
+  "platform": "Huurwoningen",
+  "city": "Zoetermeer",
+  "type": "Appartement",
+  "price": 1210,
+  "m2": 61,
+  "user": "Gebruiker A",
+  "days_ago": 14
+ },
+ {
+  "id": 49,
+  "platform": "Toitpourtoit",
+  "city": "Schiedam",
+  "type": "Tussenwoning",
+  "price": 1650,
+  "m2": 84,
+  "user": "Gebruiker C",
+  "days_ago": 14
+ },
+ {
+  "id": 50,
+  "platform": "Pararius",
+  "city": "Schiedam",
+  "type": "Hoekwoning",
+  "price": 1890,
+  "m2": 125,
+  "user": "Gebruiker C",
+  "days_ago": 29
+ },
+ {
+  "id": 51,
+  "platform": "Immomio",
+  "city": "Zoetermeer",
+  "type": "Studio",
+  "price": 650,
+  "m2": 23,
+  "user": "Gebruiker D",
+  "days_ago": 10
+ },
+ {
+  "id": 52,
+  "platform": "Pararius",
+  "city": "Vlaardingen",
+  "type": "Appartement",
+  "price": 1160,
+  "m2": 51,
+  "user": "Gebruiker C",
+  "days_ago": 25
+ },
+ {
+  "id": 53,
+  "platform": "Pararius",
+  "city": "Zoetermeer",
+  "type": "Appartement",
+  "price": 1460,
+  "m2": 63,
+  "user": "Gebruiker C",
+  "days_ago": 4
+ },
+ {
+  "id": 54,
+  "platform": "Immomio",
+  "city": "Den Haag",
+  "type": "Tussenwoning",
+  "price": 1360,
+  "m2": 116,
+  "user": "Gebruiker D",
+  "days_ago": 28
+ },
+ {
+  "id": 55,
+  "platform": "Pararius",
+  "city": "Den Haag",
+  "type": "Hoekwoning",
+  "price": 1450,
+  "m2": 104,
+  "user": "Gebruiker D",
+  "days_ago": 10
+ },
+ {
+  "id": 56,
+  "platform": "Rent a Roof",
+  "city": "Den Haag",
+  "type": "Hoekwoning",
+  "price": 1580,
+  "m2": 118,
+  "user": "Gebruiker A",
+  "days_ago": 10
+ },
+ {
+  "id": 57,
+  "platform": "Huurwoningen",
+  "city": "Westland",
+  "type": "Hoekwoning",
+  "price": 1630,
+  "m2": 108,
+  "user": "Gebruiker C",
+  "days_ago": 16
+ },
+ {
+  "id": 58,
+  "platform": "Pararius",
+  "city": "Rotterdam",
+  "type": "Appartement",
+  "price": 1470,
+  "m2": 49,
+  "user": "Gebruiker C",
+  "days_ago": 8
+ },
+ {
+  "id": 59,
+  "platform": "Pararius",
+  "city": "Zoetermeer",
+  "type": "Appartement",
+  "price": 1070,
+  "m2": 49,
+  "user": "Gebruiker D",
+  "days_ago": 27
+ },
+ {
+  "id": 60,
+  "platform": "Pararius",
+  "city": "Westland",
+  "type": "Tussenwoning",
+  "price": 1600,
+  "m2": 98,
+  "user": "Gebruiker D",
+  "days_ago": 22
+ },
+ {
+  "id": 61,
+  "platform": "Rent a Roof",
+  "city": "Rotterdam",
+  "type": "Tussenwoning",
+  "price": 1240,
+  "m2": 105,
+  "user": "Gebruiker D",
+  "days_ago": 28
+ },
+ {
+  "id": 62,
+  "platform": "Huurwoningen",
+  "city": "Delft",
+  "type": "Appartement",
+  "price": 1280,
+  "m2": 67,
+  "user": "Gebruiker A",
+  "days_ago": 19
+ },
+ {
+  "id": 63,
+  "platform": "Rent a Roof",
+  "city": "Rotterdam",
+  "type": "Studio",
+  "price": 920,
+  "m2": 28,
+  "user": "Gebruiker C",
+  "days_ago": 17
+ },
+ {
+  "id": 64,
+  "platform": "Toitpourtoit",
+  "city": "Delft",
+  "type": "Hoekwoning",
+  "price": 1420,
+  "m2": 108,
+  "user": "Gebruiker B",
+  "days_ago": 30
+ },
+ {
+  "id": 65,
+  "platform": "Rent a Roof",
+  "city": "Den Haag",
+  "type": "Appartement",
+  "price": 940,
+  "m2": 51,
+  "user": "Gebruiker C",
+  "days_ago": 20
+ },
+ {
+  "id": 66,
+  "platform": "Pararius",
+  "city": "Schiedam",
+  "type": "Tussenwoning",
+  "price": 1410,
+  "m2": 97,
+  "user": "Gebruiker B",
+  "days_ago": 8
+ },
+ {
+  "id": 67,
+  "platform": "Huurwoningen",
+  "city": "Zoetermeer",
+  "type": "Tussenwoning",
+  "price": 1940,
+  "m2": 77,
+  "user": "Gebruiker A",
+  "days_ago": 23
+ },
+ {
+  "id": 68,
+  "platform": "Immomio",
+  "city": "Schiedam",
+  "type": "Studio",
+  "price": 690,
+  "m2": 28,
+  "user": "Gebruiker D",
+  "days_ago": 21
+ },
+ {
+  "id": 69,
+  "platform": "Immomio",
+  "city": "Schiedam",
+  "type": "Hoekwoning",
+  "price": 2120,
+  "m2": 98,
+  "user": "Gebruiker B",
+  "days_ago": 7
+ },
+ {
+  "id": 70,
+  "platform": "Pararius",
+  "city": "Den Haag",
+  "type": "Tussenwoning",
+  "price": 1500,
+  "m2": 90,
+  "user": "Gebruiker A",
+  "days_ago": 26
+ },
+ {
+  "id": 71,
+  "platform": "Huurwoningen",
+  "city": "Rotterdam",
+  "type": "Studio",
+  "price": 830,
+  "m2": 33,
+  "user": "Gebruiker D",
+  "days_ago": 5
+ },
+ {
+  "id": 72,
+  "platform": "Immomio",
+  "city": "Rotterdam",
+  "type": "Appartement",
+  "price": 1420,
+  "m2": 63,
+  "user": "Gebruiker C",
+  "days_ago": 19
+ },
+ {
+  "id": 73,
+  "platform": "Rent a Roof",
+  "city": "Vlaardingen",
+  "type": "Studio",
+  "price": 610,
+  "m2": 24,
+  "user": "Gebruiker C",
+  "days_ago": 14
+ },
+ {
+  "id": 74,
+  "platform": "Rent a Roof",
+  "city": "Delft",
+  "type": "Appartement",
+  "price": 1470,
+  "m2": 71,
+  "user": "Gebruiker C",
+  "days_ago": 7
+ },
+ {
+  "id": 75,
+  "platform": "Pararius",
+  "city": "Delft",
+  "type": "Appartement",
+  "price": 1120,
+  "m2": 46,
+  "user": "Gebruiker D",
+  "days_ago": 2
+ },
+ {
+  "id": 76,
+  "platform": "Toitpourtoit",
+  "city": "Delft",
+  "type": "Hoekwoning",
+  "price": 1860,
+  "m2": 95,
+  "user": "Gebruiker A",
+  "days_ago": 2
+ },
+ {
+  "id": 77,
+  "platform": "Huurwoningen",
+  "city": "Zoetermeer",
+  "type": "Tussenwoning",
+  "price": 1300,
+  "m2": 101,
+  "user": "Gebruiker D",
+  "days_ago": 0
+ },
+ {
+  "id": 78,
+  "platform": "Pararius",
+  "city": "Delft",
+  "type": "Tussenwoning",
+  "price": 1260,
+  "m2": 116,
+  "user": "Gebruiker B",
+  "days_ago": 21
+ },
+ {
+  "id": 79,
+  "platform": "Rent a Roof",
+  "city": "Zoetermeer",
+  "type": "Hoekwoning",
+  "price": 1910,
+  "m2": 107,
+  "user": "Gebruiker C",
+  "days_ago": 23
+ },
+ {
+  "id": 80,
+  "platform": "Toitpourtoit",
+  "city": "Rotterdam",
+  "type": "Studio",
+  "price": 830,
+  "m2": 31,
+  "user": "Gebruiker B",
+  "days_ago": 29
+ }
+]

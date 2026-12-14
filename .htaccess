@@ -1,0 +1,22 @@
+DirectoryIndex index.php
+Options -Indexes
+
+# Keep data, messages and PHP includes private (Apache)
+RewriteEngine On
+RewriteRule ^(data|storage|includes|partials)(/|$) - [F,L]
+RewriteRule \.md$ - [F,L]
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+</IfModule>

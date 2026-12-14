@@ -1,0 +1,88 @@
+{
+  "name": "Cor Storm",
+  "location": "Monster, Nederland",
+  "email": "corstorm@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/cor-storm-05091b2b7/",
+  "github": "",
+  "phone": "",
+  "cv_file": "assets/cv.pdf",
+  "role": {
+    "nl": "Junior Software Developer",
+    "en": "Junior Software Developer"
+  },
+  "typed": {
+    "nl": [
+      "bouwt webapplicaties",
+      "automatiseert processen",
+      "werkt met PHP, JavaScript & Python",
+      "gebruikt AI als versneller"
+    ],
+    "en": [
+      "builds web applications",
+      "automates processes",
+      "works with PHP, JavaScript & Python",
+      "uses AI as an accelerator"
+    ]
+  },
+  "intro": {
+    "nl": "Software developer uit Rotterdam e.o. met een passie voor moderne webtechnologie, automatisering en AI.",
+    "en": "Software developer from the Rotterdam area with a passion for modern web technology, automation and AI."
+  },
+  "about": {
+    "nl": [
+      "Ik ben Cor, een enthousiaste en leergierige Junior Software Developer, afgestudeerd aan het Grafisch Lyceum Rotterdam (MBO 4). Ik heb een brede interesse in webdevelopment en werk graag aan moderne, gebruiksvriendelijke en functionele applicaties.",
+      "Ik werk met HTML, CSS, JavaScript, PHP, React en MySQL, aangevuld met Tailwind CSS, Bootstrap, JSON en GitHub. Ook ben ik geïnteresseerd in AI-assisted coding en in hoe AI mijn ontwikkelproces kan verbeteren.",
+      "Bij Treehouse bouwde ik webscraping van woningplatformen en een Twig-dashboard. Door mijn werk bij Tuincentrum Ockenburgh (kassa, infobalie, klanten adviseren) ben ik gewend om met klanten te praten en mee te denken."
+    ],
+    "en": [
+      "I'm Cor, an enthusiastic and eager-to-learn Junior Software Developer, graduated from Grafisch Lyceum Rotterdam (MBO level 4). I have a broad interest in web development and enjoy building modern, user-friendly and functional applications.",
+      "I work with HTML, CSS, JavaScript, PHP, React and MySQL, plus Tailwind CSS, Bootstrap, JSON and GitHub. I'm also interested in AI-assisted coding and how AI can improve my development process.",
+      "At Treehouse I built web scraping for housing platforms and a Twig dashboard. Through my work at Tuincentrum Ockenburgh (cash register, info desk, advising customers) I'm used to talking to customers and thinking along."
+    ]
+  },
+  "stats": [
+    {
+      "value": 5,
+      "label": {
+        "nl": "woningplatformen gescraped",
+        "en": "housing platforms scraped"
+      }
+    },
+    {
+      "value": 3,
+      "label": {
+        "nl": "jaar software-opleiding",
+        "en": "years of software studies"
+      }
+    },
+    {
+      "value": 3,
+      "label": {
+        "nl": "talen: NL, EN, DE",
+        "en": "languages: NL, EN, DE"
+      }
+    },
+    {
+      "value": "skills",
+      "label": {
+        "nl": "technologieën in mijn toolbox",
+        "en": "technologies in my toolbox"
+      }
+    }
+  ],
+  "languages": [
+    {
+      "nl": "Nederlands",
+      "en": "Dutch"
+    },
+    {
+      "nl": "Engels",
+      "en": "English"
+    },
+    {
+      "nl": "Duits",
+      "en": "German"
+    }
+  ],
+  "photo": "assets/img/cor.jpg"
+}
