@@ -100,10 +100,9 @@
     $$('.js-project').forEach(btn => btn.addEventListener('click', async () => {
         btn.disabled = true;
         try {
-            const res = await fetch(`api/projects.php?id=${encodeURIComponent(btn.dataset.id)}&lang=${window.APP.lang}`, { headers: { Accept: 'application/json' } });
-            const data = await res.json();
-            if (!res.ok || !data.ok) throw new Error('load');
-            const p = data.project;
+            // Projects are embedded in the page (same shape as api/projects.php), so this also works without PHP
+            const p = (window.APP.projects || []).find(x => x.id === btn.dataset.id);
+            if (!p) throw new Error('load');
             $('#pmTitle').textContent = p.title;
             $('#pmMeta').textContent = p.year;
             $('#pmDesc').textContent = p.description;
@@ -133,17 +132,35 @@
         submit.disabled = true;
         label.textContent = window.APP.i18n.sending;
         try {
-            const res = await fetch('api/contact.php', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-            const data = await res.json().catch(() => ({}));
-            if (res.ok && data.ok) {
-                toast(window.APP.i18n.ok);
+            const { mode, contact } = window.APP;
+            if (mode === 'static') {
+                const f = Object.fromEntries(new FormData(form));
+                if (contact.endpoint) {
+                    // Formspree (or compatible) endpoint set in data/profile.json
+                    const r = await fetch(contact.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name: f.name, email: f.email, message: f.message }) });
+                    if (!r.ok) throw new Error('send');
+                    toast(window.APP.i18n.ok);
+                } else if (contact.email) {
+                    // No backend on GitHub Pages: hand the message to the visitor's mail app
+                    const body = `${f.message}\n\n- ${f.name} (${f.email})`;
+                    location.href = `mailto:${contact.email}?subject=${encodeURIComponent('Portfolio: ' + f.name)}&body=${encodeURIComponent(body)}`;
+                    toast(window.APP.i18n.mailto);
+                } else throw new Error('no_target');
                 form.reset();
                 form.classList.remove('was-validated');
-                if (data.csrf) form.elements.csrf.value = data.csrf; // rotated token for the next message
-            } else if (res.status === 422) {
-                toast(window.APP.i18n.invalid, true);
             } else {
-                toast(window.APP.i18n.err, true);
+                const res = await fetch('api/contact.php', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.ok) {
+                    toast(window.APP.i18n.ok);
+                    form.reset();
+                    form.classList.remove('was-validated');
+                    if (data.csrf) form.elements.csrf.value = data.csrf; // rotated token for the next message
+                } else if (res.status === 422) {
+                    toast(window.APP.i18n.invalid, true);
+                } else {
+                    toast(window.APP.i18n.err, true);
+                }
             }
         } catch (e) {
             toast(window.APP.i18n.err, true);

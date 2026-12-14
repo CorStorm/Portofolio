@@ -51,3 +51,11 @@ function demo_foot(string $script): void
 </html>
 <?php
 }
+
+/** In a static build the demo has no PHP API: embed its data so the JS can run fully in the browser. */
+function demo_static_data(array $data): void
+{
+    if (STATIC_BUILD) {
+        echo '<script>window.DEMO = {static: true, data: ' . json_encode($data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . '};</script>' . "\n";
+    }
+}

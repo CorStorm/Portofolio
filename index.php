@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require __DIR__ . '/includes/helpers.php';
+require_once __DIR__ . '/includes/helpers.php';
 
 $profile    = load_json('profile');
 $skills     = load_json('skills');
@@ -17,7 +17,9 @@ foreach ($profile['stats'] as &$stat) {
 }
 unset($stat);
 
-$_SESSION['form_time'] = time();
+if (!STATIC_BUILD) {
+    $_SESSION['form_time'] = time();
+}
 $csrf     = csrf_token();
 $lang     = lang();
 $otherLang = $lang === 'nl' ? 'en' : 'nl';
@@ -30,16 +32,16 @@ $palette = [
     ['label' => ui('nav_experience'), 'href' => '#experience', 'icon' => 'bi-briefcase'],
     ['label' => ui('nav_projects'), 'href' => '#projects', 'icon' => 'bi-folder2-open'],
     ['label' => ui('nav_contact'), 'href' => '#contact', 'icon' => 'bi-envelope'],
-    ['label' => ui('recruiter_cta'), 'href' => 'demos/match/', 'icon' => 'bi-bullseye'],
+    ['label' => ui('recruiter_cta'), 'href' => root() . 'demos/match/', 'icon' => 'bi-bullseye'],
 ];
 foreach ($projects as $p) {
     if ($d = safe_demo((string) ($p['demo'] ?? ''))) {
-        $palette[] = ['label' => ui('demo') . ': ' . t($p['title']), 'href' => $d, 'icon' => $p['icon']];
+        $palette[] = ['label' => ui('demo') . ': ' . t($p['title']), 'href' => root() . $d, 'icon' => $p['icon']];
     }
 }
-if ($hasCv) { $palette[] = ['label' => ui('cv_download'), 'href' => $profile['cv_file'], 'icon' => 'bi-download']; }
+if ($hasCv) { $palette[] = ['label' => ui('cv_download'), 'href' => root() . $profile['cv_file'], 'icon' => 'bi-download']; }
 if (!empty($profile['email'])) { $palette[] = ['label' => $profile['email'], 'href' => 'mailto:' . $profile['email'], 'icon' => 'bi-at']; }
-$palette[] = ['label' => strtoupper($otherLang) . ' / ' . ui('theme'), 'href' => '?lang=' . $otherLang, 'icon' => 'bi-translate'];
+$palette[] = ['label' => strtoupper($otherLang) . ' / ' . ui('theme'), 'href' => lang_url($otherLang), 'icon' => 'bi-translate'];
 
 $ld = [
     '@context' => 'https://schema.org', '@type' => 'Person', 'name' => $profile['name'],
@@ -50,9 +52,11 @@ $ld = [
     'alumniOf' => 'Grafisch Lyceum Rotterdam',
 ];
 
-header('X-Content-Type-Options: nosniff');
-header('X-Frame-Options: SAMEORIGIN');
-header('Referrer-Policy: strict-origin-when-cross-origin');
+if (!STATIC_BUILD) {
+    header('X-Content-Type-Options: nosniff');
+    header('X-Frame-Options: SAMEORIGIN');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+}
 ?>
 <!DOCTYPE html>
 <html lang="<?= e(ui('html_lang')) ?>" data-bs-theme="dark" class="dark scroll-smooth">
@@ -88,7 +92,7 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
     <!-- Tailwind (Play CDN). Preflight is off so it doesn't fight Bootstrap's reboot. -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script><?= tailwind_config() ?></script>
-    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="<?= e(root()) ?>assets/css/style.css" rel="stylesheet">
 </head>
 <body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90" tabindex="0">
 <a href="#main" class="skip-link"><?= e(ui('skip')) ?></a>
@@ -127,7 +131,7 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
     </div>
 </div>
 
-<!-- Project modal (Bootstrap) filled via api/projects.php -->
+<!-- Project modal (Bootstrap) filled from embedded project data (same shape as api/projects.php) -->
 <div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true" aria-labelledby="pmTitle">
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content glass">
@@ -158,6 +162,10 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 <script>
     window.APP = {
         lang: <?= json_encode($lang) ?>,
+        mode: <?= json_encode(STATIC_BUILD ? 'static' : 'php') ?>,
+        // Static build: contact form sends via Formspree (if contact_endpoint is set) or opens the mail client
+        contact: <?= json_encode(['endpoint' => safe_url((string) ($profile['contact_endpoint'] ?? '')), 'email' => $profile['email']]) ?>,
+        projects: <?= json_encode(array_map('project_public', $projects), JSON_UNESCAPED_UNICODE) ?>,
         palette: <?= json_encode($palette, JSON_UNESCAPED_UNICODE) ?>,
         typed: <?= json_encode(t($profile['typed']), JSON_UNESCAPED_UNICODE) ?>,
         i18n: {
@@ -168,11 +176,12 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
             invalid: <?= json_encode(ui('f_invalid')) ?>,
             visit: <?= json_encode(ui('visit')) ?>,
             demo: <?= json_encode(ui('demo')) ?>,
+            mailto: <?= json_encode(ui('f_mailto')) ?>,
             source: <?= json_encode(ui('source')) ?>
         }
     };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="<?= e(root()) ?>assets/js/app.js"></script>
 </body>
 </html>

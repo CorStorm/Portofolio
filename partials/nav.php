@@ -15,7 +15,7 @@
                 <li class="nav-item"><a class="nav-link" href="#projects"><?= e(ui('nav_projects')) ?></a></li>
                 <li class="nav-item"><a class="nav-link" href="#contact"><?= e(ui('nav_contact')) ?></a></li>
                 <li class="nav-item ms-lg-2">
-                    <a class="btn btn-sm btn-outline-secondary rounded-pill px-3" href="?lang=<?= e($otherLang) ?>" hreflang="<?= e($otherLang) ?>"><?= e(strtoupper($otherLang)) ?></a>
+                    <a class="btn btn-sm btn-outline-secondary rounded-pill px-3" href="<?= e(lang_url($otherLang)) ?>" hreflang="<?= e($otherLang) ?>"><?= e(strtoupper($otherLang)) ?></a>
                 </li>
                 <li class="nav-item ms-lg-1">
                     <button id="themeToggle" type="button" class="btn btn-sm btn-outline-secondary rounded-circle" aria-label="<?= e(ui('theme')) ?>">

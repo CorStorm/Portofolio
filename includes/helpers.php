@@ -1,7 +1,12 @@
 <?php
 declare(strict_types=1);
 
-if (session_status() === PHP_SESSION_NONE) {
+// STATIC_BUILD = true when build/build.php renders the site to plain HTML (GitHub Pages).
+if (!defined('STATIC_BUILD')) {
+    define('STATIC_BUILD', false);
+}
+
+if (!STATIC_BUILD && session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
     session_start();
 }
@@ -28,6 +33,9 @@ function e(mixed $v): string
 /** Current language (nl default, en via ?lang=en, remembered in cookie). */
 function lang(): string
 {
+    if (STATIC_BUILD) {
+        return $GLOBALS['STATIC_LANG'] ?? 'nl';
+    }
     static $lang = null;
     if ($lang !== null) {
         return $lang;
@@ -65,6 +73,9 @@ function ui(string $key): string
 /** CSRF token for the contact form. */
 function csrf_token(): string
 {
+    if (STATIC_BUILD) {
+        return '';
+    }
     if (empty($_SESSION['csrf'])) {
         $_SESSION['csrf'] = bin2hex(random_bytes(32));
     }
@@ -103,4 +114,31 @@ function tailwind_config(): string
     $blocklist = json_encode(["align-middle", "border", "border-0", "bottom-0", "collapse", "container", "flex-shrink-0", "flex-wrap", "gap-2", "gap-3", "gap-4", "m-auto", "mb-0", "mb-1", "mb-2", "mb-3", "mb-4", "mb-5", "me-1", "me-2", "ms-1", "ms-auto", "mt-1", "mt-2", "mt-3", "mt-4", "my-3", "opacity-75", "p-2", "p-3", "pb-5", "ps-3", "pt-0", "pt-5", "px-3", "px-4", "py-3", "py-5", "table", "text-center", "text-end"]);
     return "tailwind.config = { darkMode: 'class', corePlugins: { preflight: false }, blocklist: $blocklist, "
         . "theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] } } } };";
+}
+
+/** Prefix to reach the site root from the current page ('' or '../' in a static build). */
+function root(): string
+{
+    return STATIC_BUILD ? ($GLOBALS['STATIC_ROOT'] ?? '') : '';
+}
+
+/** URL that switches the language: ?lang=xx on a PHP host, /en/ or ../ in a static build. */
+function lang_url(string $to): string
+{
+    if (!STATIC_BUILD) {
+        return '?lang=' . $to;
+    }
+    return $to === 'nl' ? (root() ?: './') : root() . 'en/';
+}
+
+/** Project data as the API returns it (also embedded in the page so no request is needed). */
+function project_public(array $p): array
+{
+    return [
+        'id' => $p['id'], 'category' => $p['category'], 'year' => $p['year'],
+        'title' => t($p['title']), 'summary' => t($p['summary']), 'description' => t($p['description']),
+        'tags' => $p['tags'] ?? [], 'icon' => $p['icon'] ?? 'bi-code-slash',
+        'link' => safe_url((string) ($p['link'] ?? '')), 'demo' => safe_demo((string) ($p['demo'] ?? '')),
+        'ai' => !empty($p['ai']), 'repo' => safe_url((string) ($p['repo'] ?? '')),
+    ];
 }

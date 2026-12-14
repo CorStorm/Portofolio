@@ -3,7 +3,42 @@
     const COLS = ['todo', 'doing', 'done'];
     const $ = (s, c = document) => c.querySelector(s);
 
+    /* Static mode (GitHub Pages, no PHP): same actions as api.php, kept in localStorage */
+    const STATIC = !!(window.DEMO && window.DEMO.static);
+    const KEY = 'kanban-demo-v1';
+    const seed = () => JSON.parse(JSON.stringify(window.DEMO.data));
+    const loadLocal = () => {
+        try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && COLS.every(c => Array.isArray(s[c]))) return s; } catch (e) { /* fall through */ }
+        return seed();
+    };
+    const localCall = (p) => {
+        const board = loadLocal();
+        const find = id => { for (const c of COLS) { const i = board[c].findIndex(x => x.id === id); if (i >= 0) return [c, i]; } return null; };
+        const count = COLS.reduce((n, c) => n + board[c].length, 0);
+        let next = board;
+        if (p.action === 'add') {
+            const text = String(p.text || '').trim();
+            if (!COLS.includes(p.column) || !text || text.length > 120 || count >= 40) throw new Error('invalid');
+            const id = 1 + Math.max(0, ...COLS.flatMap(c => board[c].map(x => x.id)));
+            board[p.column].push({ id, text });
+        } else if (p.action === 'move') {
+            const pos = find(+p.id);
+            if (!pos || !COLS.includes(p.column)) throw new Error('invalid');
+            const [card] = board[pos[0]].splice(pos[1], 1);
+            board[p.column].splice(Math.min(Math.max(0, +p.index || 0), board[p.column].length), 0, card);
+        } else if (p.action === 'delete') {
+            const pos = find(+p.id);
+            if (!pos) throw new Error('not_found');
+            board[pos[0]].splice(pos[1], 1);
+        } else if (p.action === 'reset') {
+            next = seed();
+        } else throw new Error('unknown_action');
+        try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (e) { /* private mode: still works for this view */ }
+        return next;
+    };
+
     const call = async (payload) => {
+        if (STATIC) { render(localCall(payload)); return; }
         const res = await fetch('api.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'fetch' },
@@ -70,5 +105,6 @@
     });
     $('#reset').addEventListener('click', () => call({ action: 'reset' }));
 
-    fetch('api.php').then(r => r.json()).then(d => render(d.board));
+    if (STATIC) render(loadLocal());
+    else fetch('api.php').then(r => r.json()).then(d => render(d.board));
 })();

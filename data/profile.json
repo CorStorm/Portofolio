@@ -84,5 +84,6 @@
       "en": "German"
     }
   ],
-  "photo": "assets/img/cor.jpg"
+  "photo": "assets/img/cor.jpg",
+  "contact_endpoint": ""
 }

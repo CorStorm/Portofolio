@@ -53,7 +53,8 @@
     "recruiter_cta": "Probeer de vacature-match",
     "palette_hint": "Zoek een sectie...",
     "palette_title": "Snel naar",
-    "ai_note": "Demo-projecten zijn gebouwd met AI-assisted coding en bevatten voorbeelddata."
+    "ai_note": "Demo-projecten zijn gebouwd met AI-assisted coding en bevatten voorbeelddata.",
+    "f_mailto": "Je mailprogramma wordt geopend met je bericht."
   },
   "en": {
     "html_lang": "en",
@@ -109,6 +110,7 @@
     "recruiter_cta": "Try the vacancy match",
     "palette_hint": "Search a section...",
     "palette_title": "Jump to",
-    "ai_note": "Demo projects were built with AI-assisted coding and use sample data."
+    "ai_note": "Demo projects were built with AI-assisted coding and use sample data.",
+    "f_mailto": "Your mail app is opening with your message."
   }
 }

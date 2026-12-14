@@ -13,17 +13,9 @@ if (mb_strlen($text) < 20 || mb_strlen($text) > 8000) {
 }
 $text = mb_strtolower($text);
 
-// Skill => extra spellings that count as the same skill
-$aliases = [
-    'HTML5' => ['html'], 'CSS3' => ['css'], 'JavaScript' => ['javascript', 'js', 'ecmascript'],
-    'React' => ['react', 'reactjs', 'react.js'], 'Tailwind CSS' => ['tailwind'], 'Bootstrap' => ['bootstrap'],
-    'PHP' => ['php'], 'Python' => ['python'], 'MySQL' => ['mysql', 'mariadb', 'sql'], 'JSON' => ['json'],
-    'Git' => ['git', 'versiebeheer', 'version control'], 'GitHub' => ['github'],
-    'AI-assisted coding' => ['ai', 'copilot', 'llm', 'chatgpt', 'claude'], 'Webscraping' => ['scraping', 'scraper', 'webscraping'],
-    'Twig' => ['twig'],
-];
-// Common vacancy keywords that are NOT in the skill list: shown as gaps, never claimed.
-$gaps = ['TypeScript', 'Laravel', 'Symfony', 'Vue', 'Angular', 'Node.js', 'Docker', 'AWS', 'Azure', 'C#', '.NET', 'Java', 'Kubernetes', 'PostgreSQL', 'Scrum', 'Agile', 'CI/CD', 'Linux'];
+$rules = load_json('match_rules');
+$aliases = $rules['aliases'];
+$gaps = $rules['gaps'];
 
 $has = static function (string $needle) use ($text): bool {
     $q = preg_quote($needle, '/');

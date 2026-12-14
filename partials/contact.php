@@ -7,7 +7,7 @@
         <div class="row justify-content-center">
             <div class="col-lg-7 reveal">
                 <form id="contactForm" class="glass card-pad needs-validation" novalidate>
-                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                    <?php if (!STATIC_BUILD): ?><input type="hidden" name="csrf" value="<?= e($csrf) ?>"><?php endif; ?>
                     <!-- Honeypot: hidden for humans -->
                     <div class="hp" aria-hidden="true">
                         <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>

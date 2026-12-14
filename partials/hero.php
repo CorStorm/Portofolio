@@ -17,7 +17,7 @@
                     <a href="#projects" class="btn btn-primary btn-lg rounded-pill px-4 btn-glow"><?= e(ui('hero_cta_projects')) ?> <i class="bi bi-arrow-right ms-1"></i></a>
                     <a href="#contact" class="btn btn-outline-secondary btn-lg rounded-pill px-4"><?= e(ui('hero_cta_contact')) ?></a>
                     <?php if ($hasCv): ?>
-                        <a href="<?= e($profile['cv_file']) ?>" class="btn btn-outline-secondary btn-lg rounded-pill px-4" download><i class="bi bi-download me-1"></i><?= e(ui('cv_download')) ?></a>
+                        <a href="<?= e(root() . $profile['cv_file']) ?>" class="btn btn-outline-secondary btn-lg rounded-pill px-4" download><i class="bi bi-download me-1"></i><?= e(ui('cv_download')) ?></a>
                     <?php endif; ?>
                 </div>
                 <div class="flex gap-3 fs-4">
@@ -29,7 +29,7 @@
             </div>
             <div class="col-lg-5 reveal d-none d-lg-block">
                 <?php if (!empty($profile['photo']) && is_file(__DIR__ . '/../' . $profile['photo'])): ?>
-                <img src="<?= e($profile['photo']) ?>" alt="<?= e($profile['name']) ?>" class="avatar mb-4" width="140" height="140">
+                <img src="<?= e(root() . $profile['photo']) ?>" alt="<?= e($profile['name']) ?>" class="avatar mb-4" width="140" height="140">
                 <?php endif; ?>
                 <div class="code-card glass" aria-hidden="true">
                     <div class="code-dots"><i></i><i></i><i></i></div>

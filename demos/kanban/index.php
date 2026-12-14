@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require __DIR__ . '/../../includes/demo_layout.php';
+require_once __DIR__ . '/../../includes/demo_layout.php';
 demo_head('Kanban-bord', 'Taken slepen tussen kolommen. PHP REST-API + JSON, zonder framework. Jouw bord blijft alleen in jouw sessie.');
 $cols = ['todo' => ['Te doen', 'bi-circle'], 'doing' => ['Bezig', 'bi-arrow-repeat'], 'done' => ['Klaar', 'bi-check-circle-fill']];
 ?>
@@ -31,4 +31,4 @@ $cols = ['todo' => ['Te doen', 'bi-circle'], 'doing' => ['Bezig', 'bi-arrow-repe
     .kb-card button { border: 0; background: none; color: inherit; opacity: .55; padding: .1rem .3rem; }
     .kb-card button:hover { opacity: 1; }
 </style>
-<?php demo_foot('kanban.js');
+<?php demo_static_data(load_json('demo_kanban')); demo_foot('kanban.js');

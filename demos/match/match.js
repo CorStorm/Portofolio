@@ -17,18 +17,37 @@
         out.append(h, node);
     };
 
+    const STATIC = !!(window.DEMO && window.DEMO.static);
+    // Static mode (GitHub Pages, no PHP): same matching as api.php, done in the browser
+    function localMatch(raw) {
+        const text = raw.trim().toLowerCase();
+        if (text.length < 20 || text.length > 8000) return null;
+        const { aliases, gaps } = window.DEMO.data;
+        const has = w => new RegExp('(?<![\\p{L}\\p{N}])' + w.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&') + '(?![\\p{L}\\p{N}])', 'u').test(text);
+        const matched = Object.keys(aliases).filter(skill => aliases[skill].some(has));
+        const missing = gaps.filter(g => has(g.toLowerCase()));
+        const total = matched.length + missing.length;
+        return { ok: true, matched, missing, score: total ? Math.round(matched.length / total * 100) : null };
+    }
+
     $('#sample').addEventListener('click', () => { $('#vac').value = SAMPLE; });
 
     $('#matchForm').addEventListener('submit', async e => {
         e.preventDefault();
         out.textContent = '...';
         try {
-            const res = await fetch('api.php', {
-                method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'fetch' },
-                body: JSON.stringify({ text: $('#vac').value }),
-            });
-            const d = await res.json();
-            if (!res.ok || !d.ok) throw new Error();
+            let d;
+            if (STATIC) {
+                d = localMatch($('#vac').value);
+            } else {
+                const res = await fetch('api.php', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'fetch' },
+                    body: JSON.stringify({ text: $('#vac').value }),
+                });
+                d = await res.json();
+                if (!res.ok) d = null;
+            }
+            if (!d || !d.ok) throw new Error();
             out.replaceChildren();
             const score = document.createElement('div');
             score.className = 'stat-num';

@@ -30,7 +30,7 @@
                         </div>
                         <div class="d-flex gap-2 flex-wrap">
                         <?php if ($d = safe_demo((string) ($p['demo'] ?? ''))): ?>
-                            <a class="btn btn-primary btn-sm rounded-pill px-3" href="<?= e($d) ?>"><i class="bi bi-play-fill me-1"></i><?= e(ui('demo')) ?></a>
+                            <a class="btn btn-primary btn-sm rounded-pill px-3" href="<?= e(root() . $d) ?>"><i class="bi bi-play-fill me-1"></i><?= e(ui('demo')) ?></a>
                         <?php endif; ?>
                         <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3 js-project" data-id="<?= e($p['id']) ?>">
                             <?= e(ui('details')) ?> <i class="bi bi-arrow-up-right ms-1"></i>

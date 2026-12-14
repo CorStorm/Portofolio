@@ -8,3 +8,4 @@ Thumbs.db
 
 # Persoonlijk CV (bevat telefoonnummer): lokaal neerzetten, niet committen
 assets/cv.pdf
+dist/

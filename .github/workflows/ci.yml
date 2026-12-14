@@ -14,3 +14,5 @@ jobs:
         run: for f in data/*.json; do python3 -m json.tool "$f" > /dev/null || exit 1; done
       - name: JS syntax
         run: for f in assets/js/*.js demos/*/*.js; do node --check "$f" || exit 1; done
+      - name: Static build works
+        run: php build/build.php

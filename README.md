@@ -18,7 +18,15 @@ Persoonlijke portfolio-website, gebouwd met **PHP, JSON, Tailwind CSS en Bootstr
 
 De demo's zijn gemaakt met AI-assisted coding.
 
-## Lokaal starten
+## Online via GitHub Pages (aanbevolen, geen PHP-host nodig)
+De site wordt bij elke push automatisch gegenereerd (`build/build.php` rendert de PHP-pagina's naar statische HTML) en gepubliceerd.
+1. Repo op **Public** zetten (voor gratis Pages).
+2. Settings, Pages, Source: **GitHub Actions**.
+3. Push naar `main` (of start de workflow "Deploy to GitHub Pages" handmatig). De link staat daarna bij Settings, Pages.
+
+Op Pages is er geen PHP-backend. Daarom: de demo's draaien volledig in de browser (kanban bewaart in localStorage) en het contactformulier opent het mailprogramma van de bezoeker. Wil je dat berichten direct binnenkomen, maak dan een gratis formulier bij [Formspree](https://formspree.io) en zet de URL in `contact_endpoint` in `data/profile.json`.
+
+## Lokaal starten (met PHP)
 Vereist PHP 8.1+ en internet (Tailwind, Bootstrap en lettertypen komen via CDN).
 ```bash
 php -S localhost:8000 router.php
@@ -37,8 +45,9 @@ api/             projects.php, contact.php
 demos/           kanban, dashboard, match
 data/            alle content als JSON
 assets/          css, js, img, cv.pdf
+build/           statische build voor GitHub Pages
 storage/         ontvangen berichten (niet in git)
 ```
 
-## Hosting
-Heeft een PHP-host nodig (GitHub Pages kan geen PHP draaien). Zorg dat `storage/` schrijfbaar is. E-mailnotificaties via `mail()` werken alleen met een mailserver.
+## Eigen PHP-host (optioneel)
+Op een PHP-host draaien de echte PHP-API's (contactformulier met opslag, kanban, dashboard, vacature-match). Zorg dat `storage/` schrijfbaar is. E-mailnotificaties via `mail()` werken alleen met een mailserver.

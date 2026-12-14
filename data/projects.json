@@ -14,8 +14,8 @@
       "en": "Paste a vacancy and instantly see which technologies I know, and what's still missing."
     },
     "description": {
-      "nl": "PHP-API die een vacaturetekst vergelijkt met mijn skill-lijst uit JSON. Toont eerlijk ook de technologieën die ik nog niet heb. Gebouwd met AI-assisted coding als demo-project.",
-      "en": "PHP API that compares a vacancy text with my JSON skill list. Honestly shows the technologies I don't have yet. Built with AI-assisted coding as a demo project."
+      "nl": "Vergelijkt een vacaturetekst met mijn skill-lijst uit JSON en toont eerlijk ook de technologieën die ik nog niet heb. Draait als PHP-API op een PHP-host en in de browser op GitHub Pages. Gebouwd met AI-assisted coding als demo-project.",
+      "en": "Compares a vacancy text with my JSON skill list and honestly shows the technologies I don't have yet. Runs as a PHP API on a PHP host and in the browser on GitHub Pages. Built with AI-assisted coding as a demo project."
     },
     "tags": [
       "PHP",
@@ -41,8 +41,8 @@
       "en": "Interactive dashboard with filters, KPIs, charts and a sortable table on sample data."
     },
     "description": {
-      "nl": "Demo met verzonnen voorbeelddata (geen echte woningen), geaggregeerd door een PHP-API. Geïnspireerd op het type werk dat ik bij Treehouse deed. Gebouwd met AI-assisted coding.",
-      "en": "Demo with made-up sample data (no real listings), aggregated by a PHP API. Inspired by the kind of work I did at Treehouse. Built with AI-assisted coding."
+      "nl": "Demo met verzonnen voorbeelddata (geen echte woningen). Op een PHP-host aggregeert een PHP-API de data; op GitHub Pages gebeurt hetzelfde in de browser. Geïnspireerd op het type werk dat ik bij Treehouse deed. Gebouwd met AI-assisted coding.",
+      "en": "Demo with made-up sample data (no real listings). On a PHP host a PHP API aggregates the data; on GitHub Pages the same happens in the browser. Inspired by the kind of work I did at Treehouse. Built with AI-assisted coding."
     },
     "tags": [
       "PHP",
@@ -65,16 +65,15 @@
       "en": "Kanban board"
     },
     "summary": {
-      "nl": "Taken slepen tussen kolommen, met een eigen PHP REST-API.",
-      "en": "Drag tasks between columns, with a custom PHP REST API."
+      "nl": "Taken slepen tussen kolommen, met toetsenbord-alternatief.",
+      "en": "Drag tasks between columns, with keyboard alternative."
     },
     "description": {
-      "nl": "Drag & drop taakbord met toetsenbord-alternatief. Backend in PHP met JSON, per bezoeker een eigen sessie. Gebouwd met AI-assisted coding.",
-      "en": "Drag & drop task board with keyboard alternative. PHP backend with JSON, one session per visitor. Built with AI-assisted coding."
+      "nl": "Drag & drop taakbord. Op een PHP-host draait het op een eigen PHP-API (demos/kanban/api.php, sessie per bezoeker); op GitHub Pages draait dezelfde interface volledig in de browser met localStorage. Gebouwd met AI-assisted coding.",
+      "en": "Drag & drop task board. On a PHP host it runs on its own PHP API (demos/kanban/api.php, one session per visitor); on GitHub Pages the same interface runs entirely in the browser using localStorage. Built with AI-assisted coding."
     },
     "tags": [
       "PHP",
-      "REST",
       "JavaScript",
       "Tailwind CSS"
     ],
@@ -144,8 +143,8 @@
       "en": "Dynamic portfolio built with PHP, JSON data, Tailwind CSS and Bootstrap."
     },
     "description": {
-      "nl": "Alle content komt uit JSON-bestanden en wordt door PHP gerenderd. Met tweetaligheid (NL/EN), dark mode, projectfilter, modal met API-data en een beveiligd contactformulier (CSRF, honeypot, rate limiting).",
-      "en": "All content comes from JSON files rendered by PHP. Includes bilingual support (NL/EN), dark mode, project filter, modal with API data and a secured contact form (CSRF, honeypot, rate limiting)."
+      "nl": "Alle content komt uit JSON-bestanden en wordt door PHP gerenderd. Met tweetaligheid (NL/EN), dark mode, projectfilter, snelzoeker en een contactformulier. Op een PHP-host met CSRF, honeypot en rate limiting; op GitHub Pages wordt de site tijdens het deployen statisch gegenereerd.",
+      "en": "All content comes from JSON files rendered by PHP. Includes bilingual support (NL/EN), dark mode, project filter, command palette and a contact form. On a PHP host with CSRF, honeypot and rate limiting; on GitHub Pages the site is generated statically during deploy."
     },
     "tags": [
       "PHP",

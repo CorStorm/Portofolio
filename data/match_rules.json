@@ -1,0 +1,83 @@
+{
+ "aliases": {
+  "HTML5": [
+   "html"
+  ],
+  "CSS3": [
+   "css"
+  ],
+  "JavaScript": [
+   "javascript",
+   "js",
+   "ecmascript"
+  ],
+  "React": [
+   "react",
+   "reactjs",
+   "react.js"
+  ],
+  "Tailwind CSS": [
+   "tailwind"
+  ],
+  "Bootstrap": [
+   "bootstrap"
+  ],
+  "PHP": [
+   "php"
+  ],
+  "Python": [
+   "python"
+  ],
+  "MySQL": [
+   "mysql",
+   "mariadb",
+   "sql"
+  ],
+  "JSON": [
+   "json"
+  ],
+  "Git": [
+   "git",
+   "versiebeheer",
+   "version control"
+  ],
+  "GitHub": [
+   "github"
+  ],
+  "AI-assisted coding": [
+   "ai",
+   "copilot",
+   "llm",
+   "chatgpt",
+   "claude"
+  ],
+  "Webscraping": [
+   "scraping",
+   "scraper",
+   "webscraping"
+  ],
+  "Twig": [
+   "twig"
+  ]
+ },
+ "gaps": [
+  "TypeScript",
+  "Laravel",
+  "Symfony",
+  "Vue",
+  "Angular",
+  "Node.js",
+  "Docker",
+  "AWS",
+  "Azure",
+  "C#",
+  ".NET",
+  "Java",
+  "Kubernetes",
+  "PostgreSQL",
+  "Scrum",
+  "Agile",
+  "CI/CD",
+  "Linux"
+ ]
+}

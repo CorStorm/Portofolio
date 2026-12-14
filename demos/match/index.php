@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require __DIR__ . '/../../includes/demo_layout.php';
+require_once __DIR__ . '/../../includes/demo_layout.php';
 demo_head('Vacature-match', 'Plak een vacaturetekst en zie welke technologieën uit mijn skill-lijst terugkomen. Ook de dingen die ik (nog) niet heb, worden eerlijk getoond.');
 ?>
 <div class="row g-4">
@@ -20,4 +20,4 @@ demo_head('Vacature-match', 'Plak een vacaturetekst en zie welke technologieën 
         </div>
     </div>
 </div>
-<?php demo_foot('match.js');
+<?php demo_static_data(load_json('match_rules')); demo_foot('match.js');

@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require __DIR__ . '/../../includes/demo_layout.php';
+require_once __DIR__ . '/../../includes/demo_layout.php';
 demo_head('Woningdashboard', 'Voorbeelddata (verzonnen, geen echte woningen) geaggregeerd door een PHP-API en getoond met filters, sortering en grafieken. Geïnspireerd op het type werk dat ik bij Treehouse deed.');
 ?>
 <div class="glass card-pad mb-4">
@@ -30,4 +30,4 @@ demo_head('Woningdashboard', 'Voorbeelddata (verzonnen, geen echte woningen) gea
 </div>
 <style>th[data-sort]:hover { color: var(--accent); } .bar-row { display:grid; grid-template-columns: 110px 1fr 34px; gap:.6rem; align-items:center; margin-bottom:.55rem; font-size:.85rem; }
 .bar-track { background: var(--glass); border-radius: 99px; height: 12px; overflow: hidden; } .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .6s; width: 0; }</style>
-<?php demo_foot('dashboard.js');
+<?php demo_static_data(load_json('demo_listings')); demo_foot('dashboard.js');
