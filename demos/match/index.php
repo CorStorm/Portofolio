@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/../../includes/demo_layout.php';
-demo_head('Vacature-match', 'Plak een vacaturetekst en zie welke technologieën uit mijn skill-lijst terugkomen. Ook de dingen die ik (nog) niet heb, worden eerlijk getoond.');
+demo_head('Vacature-match', 'Plak een vacaturetekst en zie welke technologieën uit mijn skill-lijst terugkomen. Ook de dingen die ik (nog) niet heb, worden eerlijk getoond. Draait als PHP-API op een PHP-host en in je browser op GitHub Pages.');
 ?>
 <div class="row g-4">
     <div class="col-lg-6">

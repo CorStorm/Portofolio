@@ -113,7 +113,7 @@ function tailwind_config(): string
 {
     $blocklist = json_encode(["align-middle", "border", "border-0", "bottom-0", "collapse", "container", "flex-shrink-0", "flex-wrap", "gap-2", "gap-3", "gap-4", "m-auto", "mb-0", "mb-1", "mb-2", "mb-3", "mb-4", "mb-5", "me-1", "me-2", "ms-1", "ms-auto", "mt-1", "mt-2", "mt-3", "mt-4", "my-3", "opacity-75", "p-2", "p-3", "pb-5", "ps-3", "pt-0", "pt-5", "px-3", "px-4", "py-3", "py-5", "table", "text-center", "text-end"]);
     return "tailwind.config = { darkMode: 'class', corePlugins: { preflight: false }, blocklist: $blocklist, "
-        . "theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] } } } };";
+        . "theme: { extend: { fontFamily: { sans: ['DM Sans', 'system-ui', 'sans-serif'], heading: ['Space Grotesk', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] } } } };";
 }
 
 /** Prefix to reach the site root from the current page ('' or '../' in a static build). */

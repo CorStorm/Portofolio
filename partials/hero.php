@@ -27,20 +27,16 @@
                     <?php if (!empty($profile['email'])): ?><a class="social" href="mailto:<?= e($profile['email']) ?>" aria-label="E-mail"><i class="bi bi-envelope-fill"></i></a><?php endif; ?>
                 </div>
             </div>
-            <div class="col-lg-5 reveal d-none d-lg-block">
-                <?php if (!empty($profile['photo']) && is_file(__DIR__ . '/../' . $profile['photo'])): ?>
-                <img src="<?= e(root() . $profile['photo']) ?>" alt="<?= e($profile['name']) ?>" class="avatar mb-4" width="140" height="140">
-                <?php endif; ?>
-                <div class="code-card glass" aria-hidden="true">
-                    <div class="code-dots"><i></i><i></i><i></i></div>
-<pre class="font-mono mb-0"><span class="c-k">const</span> <span class="c-v">developer</span> = {
-  <span class="c-p">name</span>: <span class="c-s">"<?= e($profile['name']) ?>"</span>,
-  <span class="c-p">role</span>: <span class="c-s">"<?= e(t($profile['role'])) ?>"</span>,
-  <span class="c-p">stack</span>: [<span class="c-s">"PHP"</span>, <span class="c-s">"JS"</span>,
-          <span class="c-s">"React"</span>, <span class="c-s">"Python"</span>],
-  <span class="c-p">loves</span>: [<span class="c-s">"automation"</span>, <span class="c-s">"AI"</span>],
-  <span class="c-p">available</span>: <span class="c-k">true</span>
-};</pre>
+            <div class="col-lg-5 reveal">
+                <div class="glass profile-card">
+                    <?php if (!empty($profile['photo']) && is_file(__DIR__ . '/../' . $profile['photo'])): ?>
+                        <img src="<?= e(root() . $profile['photo']) ?>" alt="<?= e($profile['name']) ?>" class="avatar" width="320" height="320">
+                    <?php endif; ?>
+                    <ul class="facts">
+                        <li><i class="bi bi-person-workspace"></i><?= e(t($profile['role'])) ?></li>
+                        <li><i class="bi bi-geo-alt"></i><?= e($profile['location']) ?></li>
+                        <li><i class="bi bi-translate"></i><?= e(implode(' · ', array_map(static fn($l) => t($l), $profile['languages']))) ?></li>
+                    </ul>
                 </div>
             </div>
         </div>

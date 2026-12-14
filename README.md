@@ -1,5 +1,10 @@
 # Portfolio – Cor Storm
 
+**Live bekijken: https://corstorm.github.io/Portofolio/**
+
+![Voorbeeld van de homepage](docs/preview-hero.webp)
+![Voorbeeld van de projecten](docs/preview-projects.webp)
+
 Persoonlijke portfolio-website, gebouwd met **PHP, JSON, Tailwind CSS en Bootstrap 5**. Alle inhoud staat in JSON-bestanden en wordt door PHP gerenderd, zonder framework of database.
 
 ## Features
