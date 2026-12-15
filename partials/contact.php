@@ -6,8 +6,12 @@
         </header>
         <div class="row justify-content-center">
             <div class="col-lg-7 reveal">
-                <form id="contactForm" class="glass card-pad needs-validation" novalidate>
-                    <?php if (!STATIC_BUILD): ?><input type="hidden" name="csrf" value="<?= e($csrf) ?>"><?php endif; ?>
+                <?php $fsAction = STATIC_BUILD ? str_replace('/ajax/', '/', (string) ($profile['contact_endpoint'] ?? '')) : ''; ?>
+                <form id="contactForm" class="glass card-pad needs-validation" novalidate<?= $fsAction ? ' action="' . e($fsAction) . '" method="POST"' : '' ?>>
+                    <?php if (!STATIC_BUILD): ?><input type="hidden" name="csrf" value="<?= e($csrf) ?>"><?php else: ?>
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_subject" value="Nieuw bericht via portfolio">
+                    <input type="hidden" name="_template" value="table"><?php endif; ?>
                     <!-- Honeypot: hidden for humans -->
                     <div class="hp" aria-hidden="true">
                         <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
