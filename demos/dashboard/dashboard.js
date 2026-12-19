@@ -25,7 +25,7 @@
             const track = document.createElement('div'); track.className = 'bar-track';
             const fill = document.createElement('div'); fill.className = 'bar-fill';
             track.append(fill);
-            const num = document.createElement('span'); num.className = 'text-end'; num.textContent = n;
+            const num = document.createElement('span'); num.className = 'num'; num.textContent = n;
             row.append(label, track, num);
             requestAnimationFrame(() => { fill.style.width = (n / max * 100) + '%'; });
             return row;
@@ -34,17 +34,13 @@
     }
 
     function kpis(k) {
-        const items = [
-            ['Woningen', k.total, 'bi-house-door'], ['Gem. prijs', eur(k.avg_price), 'bi-currency-euro'],
-            ['Gem. oppervlak', k.avg_m2 + ' m²', 'bi-aspect-ratio'], ['Nieuw (7 dagen)', k.new_week, 'bi-lightning-charge'],
-        ];
-        $('#kpis').replaceChildren(...items.map(([label, val, icon]) => {
-            const col = document.createElement('div'); col.className = 'col-6 col-lg-3';
-            col.innerHTML = '<div class="stat glass"><i class="bi text-indigo-400 fs-4"></i><div class="stat-num" style="font-size:1.8rem"></div><div class="stat-label"></div></div>';
-            col.querySelector('i').classList.add(icon);
-            col.querySelector('.stat-num').textContent = val;
-            col.querySelector('.stat-label').textContent = label;
-            return col;
+        const items = [['Woningen', k.total], ['Gem. prijs', eur(k.avg_price)], ['Gem. oppervlak', k.avg_m2 + ' m²'], ['Nieuw (7 dagen)', k.new_week]];
+        $('#kpis').replaceChildren(...items.map(([label, val]) => {
+            const tile = document.createElement('div'); tile.className = 'tile kpi';
+            const num = document.createElement('strong'); num.textContent = val;
+            const lbl = document.createElement('span'); lbl.textContent = label;
+            tile.append(num, lbl);
+            return tile;
         }));
     }
 
@@ -79,10 +75,10 @@
         bars($('#chartUser'), d.by_user);
         $('#table tbody').replaceChildren(...d.listings.map(l => {
             const tr = document.createElement('tr');
-            tr.append(cell(l.platform), cell(l.city), cell(l.type), cell(eur(l.price), 'text-end'), cell(l.m2, 'text-end'), cell(l.days_ago, 'text-end'));
+            tr.append(cell(l.platform), cell(l.city), cell(l.type), cell(eur(l.price), 'num'), cell(l.m2, 'num'), cell(l.days_ago, 'num'));
             return tr;
         }));
-        if (!d.listings.length) $('#table tbody').innerHTML = '<tr><td colspan="6" class="text-center opacity-60 py-3">Geen resultaten</td></tr>';
+        if (!d.listings.length) $('#table tbody').innerHTML = '<tr><td colspan="6" class="empty">Geen resultaten</td></tr>';
     }
 
     form.addEventListener('input', () => {
@@ -90,11 +86,17 @@
         $('#priceOut').textContent = v ? eur(v) : 'geen';
         load();
     });
-    document.querySelectorAll('th[data-sort]').forEach(th => th.addEventListener('click', () => {
-        const k = th.dataset.sort;
+    const markSort = () => document.querySelectorAll('th[data-th]').forEach(th => {
+        if (th.dataset.th === state.sort) th.setAttribute('aria-sort', state.dir === 'asc' ? 'ascending' : 'descending');
+        else th.removeAttribute('aria-sort');
+    });
+    document.querySelectorAll('button[data-sort]').forEach(btn => btn.addEventListener('click', () => {
+        const k = btn.dataset.sort;
         state.dir = state.sort === k && state.dir === 'asc' ? 'desc' : 'asc';
         state.sort = k;
+        markSort();
         load();
     }));
+    markSort();
     load();
 })();

@@ -32,7 +32,7 @@ De site wordt bij elke push automatisch gegenereerd (`build/build.php` rendert d
 Op Pages is er geen PHP-backend. Daarom draaien de demo's volledig in de browser (kanban bewaart in localStorage). Het contactformulier verstuurt via [FormSubmit](https://formsubmit.co) (`contact_endpoint` in `data/profile.json`) een e-mail naar het adres in `profile.json`. Bij de allereerste verzending stuurt FormSubmit een bevestigingsmail; klik daarin op activeren, daarna komen alle berichten binnen. Lukt versturen niet, dan opent het mailprogramma van de bezoeker als terugval. Wissel naar Formspree door een andere URL in `contact_endpoint` te zetten, of laat hem leeg voor alleen de mail-terugval.
 
 ## Lokaal starten (met PHP)
-Vereist PHP 8.1+. De hoofdpagina heeft geen internet nodig; alleen de demo-pagina's laden Bootstrap/Tailwind via CDN.
+Vereist PHP 8.1+. De site heeft geen internet nodig: CSS, JS, iconen en lettertype staan allemaal in de repo.
 ```bash
 php -S localhost:8000 router.php
 ```
@@ -49,7 +49,7 @@ includes/        helpers (taal, escaping, CSRF, JSON-responses)
 api/             projects.php, contact.php
 demos/           kanban, dashboard, match
 data/            alle content als JSON
-assets/          css, js, img, cv.pdf
+assets/          css, js, fonts, img, cv.pdf
 build/           statische build voor GitHub Pages
 storage/         ontvangen berichten (niet in git)
 ```
