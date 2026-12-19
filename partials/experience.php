@@ -1,45 +1,37 @@
-<section id="experience" class="section">
-    <div class="container">
-        <header class="section-head reveal">
+<section id="experience" class="sec">
+    <div class="wrap sec__grid">
+        <header class="sec__head">
             <h2><?= e(ui('exp_title')) ?></h2>
             <p><?= e(ui('exp_sub')) ?></p>
         </header>
-        <div class="row g-4 g-lg-5">
-            <div class="col-lg-7">
-                <h3 class="h5 fw-bold mb-4 reveal"><i class="bi bi-briefcase-fill me-2 text-indigo-400"></i><?= e(ui('work')) ?></h3>
-                <ol class="timeline list-unstyled">
-                    <?php foreach ($experience as $item): ?>
-                        <li class="timeline-item reveal">
-                            <span class="timeline-dot <?= $item['type'] === 'dev' ? 'is-dev' : '' ?>"></span>
-                            <div class="glass card-pad">
-                                <div class="text-sm font-mono text-indigo-400"><?= e($item['period']) ?></div>
-                                <h4 class="h6 fw-bold mt-1 mb-0"><?= e(t($item['title'])) ?></h4>
-                                <div class="opacity-75 text-sm mb-2"><?= e($item['org']) ?></div>
-                                <ul class="mb-0 ps-3 text-sm opacity-90">
-                                    <?php foreach (t($item['points']) as $p): ?>
-                                        <li class="mb-1"><?= e($p) ?></li>
-                                    <?php endforeach; ?>
-                                </ul>
-                            </div>
-                        </li>
-                    <?php endforeach; ?>
-                </ol>
-            </div>
-            <div class="col-lg-5">
-                <h3 class="h5 fw-bold mb-4 reveal"><i class="bi bi-mortarboard-fill me-2 text-indigo-400"></i><?= e(ui('education')) ?></h3>
-                <ol class="timeline list-unstyled">
-                    <?php foreach ($education as $item): ?>
-                        <li class="timeline-item reveal">
-                            <span class="timeline-dot"></span>
-                            <div class="glass card-pad">
-                                <div class="text-sm font-mono text-indigo-400"><?= e($item['period']) ?></div>
-                                <h4 class="h6 fw-bold mt-1 mb-0"><?= e(t($item['title'])) ?></h4>
-                                <div class="opacity-75 text-sm"><?= e($item['org']) ?></div>
-                            </div>
-                        </li>
-                    <?php endforeach; ?>
-                </ol>
-            </div>
+        <div class="sec__body">
+            <h3 class="sub"><?= e(ui('work')) ?></h3>
+            <ol class="timeline">
+                <?php foreach ($experience as $item): ?>
+                    <li class="timeline__item">
+                        <time class="timeline__when"><?= e($item['period']) ?></time>
+                        <div>
+                            <h4 class="timeline__title<?= $item['type'] === 'dev' ? ' is-dev' : '' ?>"><?= e(t($item['title'])) ?></h4>
+                            <p class="timeline__org"><?= e($item['org']) ?></p>
+                            <ul class="timeline__points">
+                                <?php foreach (t($item['points']) as $p): ?><li><?= e($p) ?></li><?php endforeach; ?>
+                            </ul>
+                        </div>
+                    </li>
+                <?php endforeach; ?>
+            </ol>
+            <h3 class="sub"><?= e(ui('education')) ?></h3>
+            <ol class="timeline">
+                <?php foreach ($education as $item): ?>
+                    <li class="timeline__item">
+                        <time class="timeline__when"><?= e($item['period']) ?></time>
+                        <div>
+                            <h4 class="timeline__title"><?= e(t($item['title'])) ?></h4>
+                            <p class="timeline__org"><?= e($item['org']) ?></p>
+                        </div>
+                    </li>
+                <?php endforeach; ?>
+            </ol>
         </div>
     </div>
 </section>

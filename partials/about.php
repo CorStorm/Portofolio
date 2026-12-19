@@ -1,41 +1,26 @@
-<section id="about" class="section">
-    <div class="container">
-        <header class="section-head reveal">
+<?php $paras = t($profile['about']); $lead = array_shift($paras); $edu = $education[0] ?? null;
+$hasPhoto = !empty($profile['photo']) && is_file(__DIR__ . '/../' . $profile['photo']); ?>
+<section id="about" class="sec">
+    <div class="wrap sec__grid">
+        <header class="sec__head">
             <h2><?= e(ui('about_title')) ?></h2>
             <p><?= e(ui('about_sub')) ?></p>
         </header>
-        <div class="row g-4 align-items-start">
-            <div class="col-lg-7 reveal">
-                <?php foreach (t($profile['about']) as $para): ?>
-                    <p class="mb-3 fs-6 opacity-90"><?= e($para) ?></p>
-                <?php endforeach; ?>
-                <div class="flex flex-wrap gap-4 mt-4">
-                    <div>
-                        <div class="text-xs uppercase tracking-wider opacity-60 mb-1"><?= e(ui('languages')) ?></div>
-                        <div class="flex flex-wrap gap-2">
-                            <?php foreach ($profile['languages'] as $l): ?>
-                                <span class="chip"><?= e(t($l)) ?></span>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="text-xs uppercase tracking-wider opacity-60 mb-1"><?= e(ui('location')) ?></div>
-                        <span class="chip"><i class="bi bi-geo-alt me-1"></i><?= e($profile['location']) ?></span>
-                    </div>
-                </div>
+        <div class="sec__body bento">
+            <div class="tile tile--lead"><p class="about__lead" data-words><?= e($lead) ?></p></div>
+            <?php if ($hasPhoto): ?>
+                <figure class="tile tile--photo">
+                    <img src="<?= e(root() . $profile['photo']) ?>" alt="<?= e($profile['name']) ?>" width="308" height="308" loading="lazy">
+                    <figcaption><span><?= e($profile['location']) ?></span><strong data-clock>--:--</strong></figcaption>
+                </figure>
+            <?php endif; ?>
+            <div class="tile tile--prose prose">
+                <?php foreach ($paras as $para): ?><p><?= e($para) ?></p><?php endforeach; ?>
             </div>
-            <div class="col-lg-5">
-                <div class="row g-3">
-                    <?php foreach ($profile['stats'] as $i => $s): ?>
-                        <div class="col-6 reveal" style="--d:<?= $i * 80 ?>ms">
-                            <div class="stat glass">
-                                <div class="stat-num" data-count="<?= (int) $s['value'] ?>">0</div>
-                                <div class="stat-label"><?= e(t($s['label'])) ?></div>
-                            </div>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
-            </div>
+            <dl class="tile tile--facts facts">
+                <div><dt><?= e(ui('languages')) ?></dt><dd><?= e(implode(', ', array_map(static fn($l) => t($l), $profile['languages']))) ?></dd></div>
+                <?php if ($edu): ?><div><dt><?= e(ui('education')) ?></dt><dd><?= e(t($edu['title'])) ?><span><?= e($edu['org']) ?></span></dd></div><?php endif; ?>
+            </dl>
         </div>
     </div>
 </section>

@@ -1,28 +1,27 @@
-<nav class="navbar navbar-expand-lg fixed-top nav-glass" id="mainNav">
-    <div class="container">
-        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#home">
-            <span class="logo-dot">C</span><span><?= e($profile['name']) ?></span>
-        </a>
-        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
-                aria-controls="navMenu" aria-expanded="false" aria-label="Menu">
-            <i class="bi bi-list fs-2"></i>
-        </button>
-        <div class="collapse navbar-collapse" id="navMenu">
-            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
-                <li class="nav-item"><a class="nav-link" href="#about"><?= e(ui('nav_about')) ?></a></li>
-                <li class="nav-item"><a class="nav-link" href="#skills"><?= e(ui('nav_skills')) ?></a></li>
-                <li class="nav-item"><a class="nav-link" href="#experience"><?= e(ui('nav_experience')) ?></a></li>
-                <li class="nav-item"><a class="nav-link" href="#projects"><?= e(ui('nav_projects')) ?></a></li>
-                <li class="nav-item"><a class="nav-link" href="#contact"><?= e(ui('nav_contact')) ?></a></li>
-                <li class="nav-item ms-lg-2">
-                    <a class="btn btn-sm btn-outline-secondary rounded-pill px-3" href="<?= e(lang_url($otherLang)) ?>" hreflang="<?= e($otherLang) ?>"><?= e(strtoupper($otherLang)) ?></a>
-                </li>
-                <li class="nav-item ms-lg-1">
-                    <button id="themeToggle" type="button" class="btn btn-sm btn-outline-secondary rounded-circle" aria-label="<?= e(ui('theme')) ?>">
-                        <i class="bi bi-moon-stars-fill"></i>
-                    </button>
-                </li>
-            </ul>
+<header class="nav" id="nav">
+    <div class="wrap nav__in">
+        <a class="nav__brand" href="#home"><?= e($profile['name']) ?></a>
+        <nav class="nav__links" aria-label="<?= e(ui('palette_title')) ?>">
+            <a href="#about"><?= e(ui('nav_about')) ?></a>
+            <a href="#skills"><?= e(ui('nav_skills')) ?></a>
+            <a href="#experience"><?= e(ui('nav_experience')) ?></a>
+            <a href="#projects"><?= e(ui('nav_projects')) ?></a>
+            <a href="#contact"><?= e(ui('nav_contact')) ?></a>
+        </nav>
+        <div class="nav__tools">
+            <button type="button" class="kbd-btn" id="openPalette" aria-label="<?= e(ui('palette_title')) ?>"><?= icon('search') ?><kbd>Ctrl K</kbd></button>
+            <a class="pill-btn" href="<?= e(lang_url($otherLang)) ?>" hreflang="<?= e($otherLang) ?>" lang="<?= e($otherLang) ?>"><?= e(strtoupper($otherLang)) ?></a>
+            <button type="button" class="icon-btn" id="themeToggle" aria-label="<?= e(ui('theme')) ?>"><span class="when-light"><?= icon('moon') ?></span><span class="when-dark"><?= icon('sun') ?></span></button>
+            <button type="button" class="icon-btn nav__burger" id="menuToggle" aria-expanded="false" aria-controls="menu" aria-label="<?= e(ui('nav_menu')) ?>"><?= icon('menu') ?></button>
         </div>
     </div>
-</nav>
+    <div class="menu" id="menu" hidden>
+        <nav class="wrap" aria-label="<?= e(ui('nav_menu')) ?>">
+            <a href="#about"><?= e(ui('nav_about')) ?></a>
+            <a href="#skills"><?= e(ui('nav_skills')) ?></a>
+            <a href="#experience"><?= e(ui('nav_experience')) ?></a>
+            <a href="#projects"><?= e(ui('nav_projects')) ?></a>
+            <a href="#contact"><?= e(ui('nav_contact')) ?></a>
+        </nav>
+    </div>
+</header>
