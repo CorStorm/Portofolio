@@ -102,7 +102,7 @@ if (!STATIC_BUILD) {
 
 <!-- Quick jump (Ctrl/Cmd + K) -->
 <dialog id="palette" class="dialog dialog--palette" aria-label="<?= e(ui('palette_title')) ?>">
-    <input type="search" id="paletteInput" class="palette__input" placeholder="<?= e(ui('palette_hint')) ?>" autocomplete="off" aria-label="<?= e(ui('palette_hint')) ?>">
+    <input type="text" id="paletteInput" class="palette__input" enterkeyhint="go" spellcheck="false" placeholder="<?= e(ui('palette_hint')) ?>" autocomplete="off" aria-label="<?= e(ui('palette_hint')) ?>">
     <ul id="paletteList" class="palette__list"></ul>
 </dialog>
 

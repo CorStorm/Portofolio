@@ -15,13 +15,13 @@
             <button type="button" class="icon-btn nav__burger" id="menuToggle" aria-expanded="false" aria-controls="menu" aria-label="<?= e(ui('nav_menu')) ?>"><?= icon('menu') ?></button>
         </div>
     </div>
-    <div class="menu" id="menu" hidden>
-        <nav class="wrap" aria-label="<?= e(ui('nav_menu')) ?>">
-            <a href="#about"><?= e(ui('nav_about')) ?></a>
-            <a href="#skills"><?= e(ui('nav_skills')) ?></a>
-            <a href="#experience"><?= e(ui('nav_experience')) ?></a>
-            <a href="#projects"><?= e(ui('nav_projects')) ?></a>
-            <a href="#contact"><?= e(ui('nav_contact')) ?></a>
-        </nav>
-    </div>
 </header>
+<div class="menu" id="menu" hidden>
+    <nav class="wrap" aria-label="<?= e(ui('nav_menu')) ?>">
+        <a href="#about"><?= e(ui('nav_about')) ?></a>
+        <a href="#skills"><?= e(ui('nav_skills')) ?></a>
+        <a href="#experience"><?= e(ui('nav_experience')) ?></a>
+        <a href="#projects"><?= e(ui('nav_projects')) ?></a>
+        <a href="#contact"><?= e(ui('nav_contact')) ?></a>
+    </nav>
+</div>

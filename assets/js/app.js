@@ -9,7 +9,12 @@
 
     /* ---------- Theme ---------- */
     const themeBtn = $('#themeToggle');
-    const syncTheme = () => themeBtn.setAttribute('aria-label', html.dataset.theme === 'dark' ? i18n.themeLight : i18n.themeDark);
+    const meta = $('meta[name="theme-color"]');
+    const syncTheme = () => {
+        themeBtn.setAttribute('aria-label', html.dataset.theme === 'dark' ? i18n.themeLight : i18n.themeDark);
+        if (meta) meta.content = html.dataset.theme === 'dark' ? '#090d0e' : '#eef0ee';
+    };
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) $$('.kbd-btn kbd').forEach(k => { k.textContent = '⌘ K'; });
     syncTheme();
     themeBtn.addEventListener('click', () => {
         const next = html.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -37,6 +42,7 @@
     const setMenu = open => {
         menu.hidden = !open;
         burger.setAttribute('aria-expanded', String(open));
+        $('use', burger).setAttribute('href', open ? '#i-x' : '#i-menu');
         document.body.classList.toggle('is-locked', open);
     };
     burger.addEventListener('click', () => setMenu(menu.hidden));
@@ -82,7 +88,7 @@
     const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
     const ptr = { x: -1e4, y: -1e4, on: false };
     addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; } }, { passive: true });
-    document.addEventListener('pointerleave', () => { ptr.on = false; });
+    document.documentElement.addEventListener('pointerleave', () => { ptr.on = false; });
 
     /* ---------- Spotlight, cursor ring, tile highlights, magnetic buttons, card tilt (mouse only) ---------- */
     if (finePointer) {
@@ -95,7 +101,7 @@
             cursor.classList.add('on');
             cursor.classList.toggle('is-link', !!e.target.closest('a, button, input, textarea, label'));
         }, { passive: true });
-        document.addEventListener('pointerleave', () => cursor.classList.remove('on'));
+        document.documentElement.addEventListener('pointerleave', () => cursor.classList.remove('on'));
 
         $$('.tile').forEach(t => t.addEventListener('pointermove', e => {
             const r = t.getBoundingClientRect();
@@ -123,8 +129,7 @@
     /* ---------- Scroll-linked word reveal ---------- */
     $$('[data-words]').forEach(el => {
         const words = el.textContent.trim().split(/\s+/);
-        el.setAttribute('aria-label', words.join(' '));
-        el.replaceChildren(...words.flatMap((w, i) => { const s = mk('span', 'w', w); s.setAttribute('aria-hidden', 'true'); return i ? [document.createTextNode(' '), s] : [s]; }));
+        el.replaceChildren(...words.flatMap((w, i) => { const s = mk('span', 'w', w); return i ? [document.createTextNode(' '), s] : [s]; }));
         if (reduced) return;
         const spans = $$('.w', el);
         const update = () => {
@@ -142,8 +147,9 @@
     const chars = $$('.ch');
     const cv = $('#field');
     if (hero && !reduced) {
-        let visible = true;
-        new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) requestAnimationFrame(frame); }).observe(hero);
+        let visible = true, running = false;
+        const start = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+        new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) start(); }).observe(hero);
 
         // Canvas field: a grid of "listings"; a scan beam sweeps across (scraper), the pointer pushes points aside
         const ctx = cv.getContext('2d');
@@ -165,7 +171,7 @@
         const t0 = performance.now();
         const wave = new Array(chars.length).fill(.4);
         function frame(now = performance.now()) {
-            if (!visible) return;
+            if (!visible) { running = false; return; }
             const t = now - t0;
             const hr = hero.getBoundingClientRect();
             const px = ptr.on ? ptr.x - hr.left : -1e4, py = ptr.on ? ptr.y - hr.top : -1e4;
@@ -205,7 +211,7 @@
             });
             requestAnimationFrame(frame);
         }
-        requestAnimationFrame(frame);
+        start();
     } else if (cv) {
         cv.hidden = true; // reduced motion: static hero, no field
     }
