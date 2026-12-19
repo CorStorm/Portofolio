@@ -42,6 +42,7 @@
     const setMenu = open => {
         menu.hidden = !open;
         burger.setAttribute('aria-expanded', String(open));
+        $('use', burger).setAttribute('href', open ? '#i-x' : '#i-menu');
         document.body.classList.toggle('is-locked', open);
     };
     burger.addEventListener('click', () => setMenu(menu.hidden));

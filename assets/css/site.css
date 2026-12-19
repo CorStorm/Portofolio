@@ -112,7 +112,7 @@ main, .footer { position: relative; z-index: 1; }
 .kbd-btn:hover { border-color: var(--line-strong); color: var(--ink); }
 .kbd-btn kbd { font: 500 .8125rem "Bricolage Grotesque", sans-serif; }
 [data-theme="dark"] .when-light, [data-theme="light"] .when-dark { display: none; }
-.menu { position: fixed; inset: var(--nav-h) 0 0; background: var(--bg); padding: 16px 0 40px; overflow-y: auto; }
+.menu { position: fixed; inset: var(--nav-h) 0 0; z-index: 39; background: var(--bg); padding: 16px 0 40px; overflow-y: auto; }
 .menu a { display: block; padding: 16px 0; font-size: 2.25rem; font-weight: 600; letter-spacing: -.03em; text-decoration: none; border-bottom: 1px solid var(--line); }
 @media (min-width: 900px) {
     .nav__links { display: flex; }
