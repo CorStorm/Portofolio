@@ -50,7 +50,7 @@ if (!STATIC_BUILD) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="<?= e(ui('html_lang')) ?>" data-theme="light">
+<html lang="<?= e(ui('html_lang')) ?>" data-theme="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -60,8 +60,7 @@ if (!STATIC_BUILD) {
     <meta property="og:description" content="<?= e(t($profile['intro'])) ?>">
     <meta property="og:type" content="website">
     <script type="application/ld+json"><?= json_encode(array_filter($ld), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
-    <meta name="theme-color" content="#eef0ee" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0b1011" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#090d0e">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23101417'/%3E%3Cpath d='M64 33a24 24 0 1 0 0 34' fill='none' stroke='%23ffc700' stroke-width='11' stroke-linecap='round'/%3E%3C/svg%3E">
 
     <!-- Set theme before paint to avoid a flash -->
@@ -69,7 +68,7 @@ if (!STATIC_BUILD) {
         (function () {
             try {
                 var s = localStorage.getItem('theme');
-                document.documentElement.dataset.theme = s || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.dataset.theme = s || 'dark';
             } catch (e) {}
         })();
     </script>
@@ -78,6 +77,9 @@ if (!STATIC_BUILD) {
 </head>
 <body>
 <a href="#main" class="skip-link"><?= e(ui('skip')) ?></a>
+
+<div class="glow" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
 
 <?php include __DIR__ . '/partials/nav.php'; ?>
 

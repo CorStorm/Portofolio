@@ -8,8 +8,8 @@
 Persoonlijke portfolio-website, gebouwd met **PHP, JSON en handgeschreven CSS/JS** (geen framework, geen CDN: het lettertype Bricolage Grotesque wordt lokaal geserveerd). Alle inhoud staat in JSON-bestanden en wordt door PHP gerenderd, zonder database.
 
 ## Features
-- Tweetalig (NL/EN), licht/donker thema, responsive (telefoon en desktop), skip-link, zichtbare focus en `prefers-reduced-motion`
-- Projectfilter, projectenlijst met voorbeeld bij hover, detailvenster (native `<dialog>`) met data uit de JSON-API-vorm van `api/projects.php`
+- Tweetalig (NL/EN), donker/licht thema, responsive (telefoon en desktop), skip-link, zichtbare focus en `prefers-reduced-motion`
+- Projectfilter, projectkaarten die over elkaar stapelen, detailvenster (native `<dialog>`) met data uit de JSON-API-vorm van `api/projects.php`
 - Contactformulier met CSRF-token, honeypot, tijdcheck, rate limit en validatie
 - Snelzoeker (Ctrl/Cmd + K), SEO-gegevens (Open Graph, JSON-LD)
 - Drie demo-projecten (zie hieronder)

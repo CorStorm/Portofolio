@@ -7,7 +7,7 @@
         <div class="sec__body">
             <div class="skills">
                 <?php foreach ($skills as $g): ?>
-                    <section class="skills__group">
+                    <section class="tile skills__group">
                         <h3><?= e(t($g['title'])) ?></h3>
                         <ul>
                             <?php foreach ($g['items'] as $s): ?><li><?= e($s) ?></li><?php endforeach; ?>
