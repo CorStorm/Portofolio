@@ -41,7 +41,7 @@
     "f_ok": "Bedankt! Je bericht is verzonden.",
     "f_err": "Er ging iets mis. Probeer het later opnieuw.",
     "f_invalid": "Controleer de gemarkeerde velden.",
-    "footer_made": "Gebouwd met PHP, JSON, Tailwind CSS & Bootstrap",
+    "footer_made": "Gebouwd met PHP en JSON, zonder framework",
     "to_top": "Naar boven",
     "theme": "Thema wisselen",
     "skip": "Ga naar inhoud",
@@ -54,7 +54,12 @@
     "palette_hint": "Zoek een sectie...",
     "palette_title": "Snel naar",
     "ai_note": "Demo-projecten zijn gebouwd met AI-assisted coding en bevatten voorbeelddata.",
-    "f_mailto": "Je mailprogramma wordt geopend met je bericht."
+    "f_mailto": "Je mailprogramma wordt geopend met je bericht.",
+    "nav_menu": "Menu",
+    "status": "Status",
+    "email_label": "Of mail direct",
+    "theme_light": "Licht thema",
+    "theme_dark": "Donker thema"
   },
   "en": {
     "html_lang": "en",
@@ -98,7 +103,7 @@
     "f_ok": "Thanks! Your message has been sent.",
     "f_err": "Something went wrong. Please try again later.",
     "f_invalid": "Please check the highlighted fields.",
-    "footer_made": "Built with PHP, JSON, Tailwind CSS & Bootstrap",
+    "footer_made": "Built with PHP and JSON, no framework",
     "to_top": "Back to top",
     "theme": "Toggle theme",
     "skip": "Skip to content",
@@ -111,6 +116,11 @@
     "palette_hint": "Search a section...",
     "palette_title": "Jump to",
     "ai_note": "Demo projects were built with AI-assisted coding and use sample data.",
-    "f_mailto": "Your mail app is opening with your message."
+    "f_mailto": "Your mail app is opening with your message.",
+    "nav_menu": "Menu",
+    "status": "Status",
+    "email_label": "Or email directly",
+    "theme_light": "Light theme",
+    "theme_dark": "Dark theme"
   }
 }

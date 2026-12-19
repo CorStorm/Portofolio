@@ -2,135 +2,133 @@
     'use strict';
     const $ = (s, c = document) => c.querySelector(s);
     const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    /* ---------- Theme toggle ---------- */
+    const { i18n } = window.APP;
     const html = document.documentElement;
-    const themeBtn = $('#themeToggle');
-    const setTheme = (t, save = true) => {
-        html.setAttribute('data-bs-theme', t);
-        html.classList.toggle('dark', t === 'dark');
-        themeBtn.innerHTML = `<i class="bi bi-${t === 'dark' ? 'moon-stars-fill' : 'sun-fill'}"></i>`;
-        if (save) { try { localStorage.setItem('theme', t); } catch (e) {} }
-    };
-    setTheme(html.getAttribute('data-bs-theme'), false);
-    themeBtn.addEventListener('click', () => setTheme(html.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark'));
-
-    /* ---------- Typed text ---------- */
-    const typedEl = $('#typed');
-    const words = window.APP.typed || [];
-    if (typedEl && words.length) {
-        if (reduced) { typedEl.textContent = words[0]; }
-        else {
-            let w = 0, c = 0, del = false;
-            const tick = () => {
-                const word = words[w];
-                typedEl.textContent = word.slice(0, c);
-                let delay = del ? 35 : 70;
-                if (!del && c === word.length) { del = true; delay = 1600; }
-                else if (del && c === 0) { del = false; w = (w + 1) % words.length; delay = 350; }
-                c += del ? -1 : 1;
-                setTimeout(tick, delay);
-            };
-            tick();
-        }
-    }
-
-    /* ---------- Scroll reveal + counters ---------- */
-    const countUp = el => {
-        const target = +el.dataset.count;
-        if (reduced) { el.textContent = target; return; }
-        const start = performance.now(), dur = 1200;
-        const step = now => {
-            const p = Math.min((now - start) / dur, 1);
-            el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-            if (p < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-    };
-    const io = new IntersectionObserver(entries => {
-        entries.forEach(en => {
-            if (!en.isIntersecting) return;
-            en.target.classList.add('in');
-            $$('[data-count]', en.target).forEach(countUp);
-            io.unobserve(en.target);
-        });
-    }, { threshold: 0.12 });
-    $$('.reveal').forEach(el => io.observe(el));
-
-    /* ---------- Scroll progress + back to top ---------- */
-    const bar = $('#scrollProgress'), toTop = $('#toTop');
-    const onScroll = () => {
-        const h = document.documentElement;
-        const max = h.scrollHeight - h.clientHeight;
-        bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
-        toTop.classList.toggle('show', h.scrollTop > 600);
-    };
-    addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }));
-
-    /* ---------- Close mobile menu after clicking a link ---------- */
-    $$('#navMenu .nav-link').forEach(a => a.addEventListener('click', () => {
-        const m = bootstrap.Collapse.getInstance($('#navMenu'));
-        if (m && $('#navMenu').classList.contains('show')) m.hide();
-    }));
-
-    /* ---------- Project filter ---------- */
-    const filters = $$('.filter-btn');
-    filters.forEach(btn => btn.addEventListener('click', () => {
-        filters.forEach(b => b.classList.toggle('active', b === btn));
-        const f = btn.dataset.filter;
-        $$('.project-item').forEach(it => it.classList.toggle('is-hidden', f !== 'all' && it.dataset.category !== f));
-    }));
-
-    /* ---------- Toast helper ---------- */
-    const toastEl = $('#appToast');
-    const toast = (msg, error = false) => {
-        $('#appToastBody').textContent = msg;
-        toastEl.classList.toggle('is-error', error);
-        bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 4500 }).show();
-    };
-
-    /* ---------- Project modal (data from api/projects.php) ---------- */
-    const modalEl = $('#projectModal');
-    const modal = new bootstrap.Modal(modalEl);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
 
-    $$('.js-project').forEach(btn => btn.addEventListener('click', async () => {
-        btn.disabled = true;
-        try {
-            // Projects are embedded in the page (same shape as api/projects.php), so this also works without PHP
-            const p = (window.APP.projects || []).find(x => x.id === btn.dataset.id);
-            if (!p) throw new Error('load');
-            $('#pmTitle').textContent = p.title;
-            $('#pmMeta').textContent = p.year;
-            $('#pmDesc').textContent = p.description;
-            const tags = $('#pmTags'), links = $('#pmLinks');
-            tags.replaceChildren(...p.tags.map(t => mk('span', 'chip chip-sm', t)));
-            links.replaceChildren();
-            if (p.demo) { const a = mk('a', 'btn btn-primary btn-sm rounded-pill px-3', window.APP.i18n.demo); a.href = p.demo; links.append(a); }
-            if (p.link) { const a = mk('a', 'btn btn-primary btn-sm rounded-pill px-3', window.APP.i18n.visit); a.href = p.link; a.target = '_blank'; a.rel = 'noopener noreferrer'; links.append(a); }
-            if (p.repo) { const a = mk('a', 'btn btn-outline-secondary btn-sm rounded-pill px-3', window.APP.i18n.source); a.href = p.repo; a.target = '_blank'; a.rel = 'noopener noreferrer'; links.append(a); }
-            modal.show();
-        } catch (e) {
-            toast(window.APP.i18n.err, true);
-        } finally {
-            btn.disabled = false;
-        }
+    /* ---------- Theme ---------- */
+    const themeBtn = $('#themeToggle');
+    const syncTheme = () => themeBtn.setAttribute('aria-label', html.dataset.theme === 'dark' ? i18n.themeLight : i18n.themeDark);
+    syncTheme();
+    themeBtn.addEventListener('click', () => {
+        const next = html.dataset.theme === 'dark' ? 'light' : 'dark';
+        html.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        syncTheme();
+    });
+
+    /* ---------- Nav: border on scroll, current section, mobile menu ---------- */
+    const nav = $('#nav');
+    const onScroll = () => nav.classList.toggle('is-stuck', scrollY > 8);
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const links = $$('.nav__links a');
+    const spy = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+            if (!en.isIntersecting) return;
+            links.forEach(a => a.setAttribute('aria-current', String(a.hash === '#' + en.target.id)));
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    $$('main section[id]').forEach(s => spy.observe(s));
+
+    const menu = $('#menu'), burger = $('#menuToggle');
+    const setMenu = open => {
+        menu.hidden = !open;
+        burger.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('is-locked', open);
+    };
+    burger.addEventListener('click', () => setMenu(menu.hidden));
+    $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); burger.focus(); } });
+    matchMedia('(min-width: 900px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+    /* ---------- Toast ---------- */
+    const toastEl = $('#toast');
+    let toastTimer;
+    const toast = (msg, error = false) => {
+        toastEl.textContent = msg;
+        toastEl.classList.toggle('is-error', error);
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 4500);
+    };
+
+    /* ---------- Dialog helper: close on backdrop click or [data-close] ---------- */
+    const wireDialog = d => {
+        d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+    };
+
+    /* ---------- Project filter ---------- */
+    const filters = $$('.filter');
+    filters.forEach(btn => btn.addEventListener('click', () => {
+        filters.forEach(b => { const on = b === btn; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
+        $$('.proj').forEach(p => { p.hidden = btn.dataset.filter !== 'all' && p.dataset.category !== btn.dataset.filter; });
     }));
 
-    /* ---------- Contact form (fetch + validation) ---------- */
+    /* ---------- Hover preview that follows the cursor (mouse only) ---------- */
+    const peek = $('#peek');
+    if (peek && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const img = $('img', peek);
+        let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+        const loop = () => {
+            x += (tx - x) * (reduced ? 1 : .18);
+            y += (ty - y) * (reduced ? 1 : .18);
+            peek.style.setProperty('--x', x.toFixed(1) + 'px');
+            peek.style.setProperty('--y', y.toFixed(1) + 'px');
+            raf = peek.classList.contains('on') || Math.abs(tx - x) > .5 || Math.abs(ty - y) > .5 ? requestAnimationFrame(loop) : 0;
+        };
+        const place = e => { tx = Math.min(e.clientX + 28, innerWidth - 380); ty = Math.min(e.clientY - 110, innerHeight - 240); if (!raf) raf = requestAnimationFrame(loop); };
+        $$('.proj[data-img]').forEach(row => {
+            row.addEventListener('mouseenter', e => { img.src = row.dataset.img; x = tx = Math.min(e.clientX + 28, innerWidth - 380); y = ty = Math.min(e.clientY - 110, innerHeight - 240); peek.classList.add('on'); place(e); });
+            row.addEventListener('mousemove', place);
+            row.addEventListener('mouseleave', () => peek.classList.remove('on'));
+        });
+        addEventListener('scroll', () => peek.classList.remove('on'), { passive: true });
+    }
+
+    /* ---------- Project details (data embedded in the page, same shape as api/projects.php) ---------- */
+    const pd = $('#projectDialog');
+    wireDialog(pd);
+    $$('.js-project').forEach(btn => btn.addEventListener('click', () => {
+        const p = (window.APP.projects || []).find(x => x.id === btn.dataset.id);
+        if (!p) return toast(i18n.err, true);
+        $('#pmTitle').textContent = p.title;
+        $('#pmMeta').textContent = p.year;
+        $('#pmDesc').textContent = p.description;
+        $('#pmTags').replaceChildren(...p.tags.map(t => mk('li', 'tag', t)));
+        const links = $('#pmLinks');
+        links.replaceChildren();
+        const add = (href, label, cls, ext) => { const a = mk('a', 'btn ' + cls, label); a.href = href; if (ext) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } links.append(a); };
+        if (p.demo) add(p.demo, i18n.demo, 'btn--accent');
+        if (p.link) add(p.link, i18n.visit, 'btn--accent', true);
+        if (p.repo) add(p.repo, i18n.source, 'btn--line', true);
+        pd.showModal();
+    }));
+
+    /* ---------- Contact form ---------- */
     const form = $('#contactForm');
     const submit = $('#cSubmit');
     const label = $('span', submit);
+    const showErr = el => {
+        const field = el.closest('.field');
+        field.classList.toggle('has-err', !el.validity.valid);
+        $('.field__err', field).textContent = el.validity.valid ? '' : el.validationMessage;
+        el.setAttribute('aria-invalid', String(!el.validity.valid));
+    };
+    $$('input:not([type=hidden]), textarea', form).forEach(el => {
+        el.addEventListener('blur', () => { if (el.value) showErr(el); });
+        el.addEventListener('input', () => { if (el.closest('.field')?.classList.contains('has-err')) showErr(el); });
+    });
     form.addEventListener('submit', async ev => {
         ev.preventDefault();
-        form.classList.add('was-validated');
-        if (!form.checkValidity()) { toast(window.APP.i18n.invalid, true); $(':invalid', form)?.focus(); return; }
+        const fields = $$('.field input, .field textarea', form);
+        fields.forEach(showErr);
+        if (!form.checkValidity()) { toast(i18n.invalid, true); fields.find(f => !f.validity.valid)?.focus(); return; }
 
         submit.disabled = true;
-        label.textContent = window.APP.i18n.sending;
+        label.textContent = i18n.sending;
         try {
             const { mode, contact } = window.APP;
             if (mode === 'static') {
@@ -139,7 +137,7 @@
                     // Fallback without backend: hand the message to the visitor's mail app
                     const body = `${f.message}\n\n- ${f.name} (${f.email})`;
                     location.href = `mailto:${contact.email}?subject=${encodeURIComponent('Portfolio: ' + f.name)}&body=${encodeURIComponent(body)}`;
-                    toast(window.APP.i18n.mailto);
+                    toast(i18n.mailto);
                 };
                 if (contact.endpoint) {
                     // Form service (FormSubmit/Formspree, set in data/profile.json) mails the message to the portfolio owner
@@ -149,7 +147,7 @@
                             body: JSON.stringify({ name: f.name, email: f.email, message: f.message, _subject: 'Portfolio: bericht van ' + f.name, _captcha: 'false' }),
                         });
                         if (!r.ok) throw new Error('send');
-                        toast(window.APP.i18n.ok);
+                        toast(i18n.ok);
                     } catch (e) {
                         if (!contact.email) throw e;
                         mailApp();
@@ -158,64 +156,53 @@
                     mailApp();
                 } else throw new Error('no_target');
                 form.reset();
-                form.classList.remove('was-validated');
             } else {
                 const res = await fetch('api/contact.php', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
                 const data = await res.json().catch(() => ({}));
                 if (res.ok && data.ok) {
-                    toast(window.APP.i18n.ok);
+                    toast(i18n.ok);
                     form.reset();
-                    form.classList.remove('was-validated');
                     if (data.csrf) form.elements.csrf.value = data.csrf; // rotated token for the next message
                 } else if (res.status === 422) {
-                    toast(window.APP.i18n.invalid, true);
+                    toast(i18n.invalid, true);
                 } else {
-                    toast(window.APP.i18n.err, true);
+                    toast(i18n.err, true);
                 }
             }
         } catch (e) {
-            toast(window.APP.i18n.err, true);
+            toast(i18n.err, true);
         } finally {
             submit.disabled = false;
-            label.textContent = window.APP.i18n.send;
+            label.textContent = i18n.send;
         }
     });
 
-    /* ---------- Command palette (Ctrl/Cmd + K) ---------- */
-    const palEl = $('#palette'), palInput = $('#paletteInput'), palList = $('#paletteList');
-    const pal = new bootstrap.Modal(palEl);
+    /* ---------- Quick jump (Ctrl/Cmd + K) ---------- */
+    const pal = $('#palette'), palInput = $('#paletteInput'), palList = $('#paletteList');
+    wireDialog(pal);
     let sel = 0;
-    const palItems = () => $$('li', palList);
+    const items = () => $$('li', palList);
+    const mark = () => items().forEach((li, i) => li.classList.toggle('is-active', i === sel));
     const renderPal = q => {
-        const items = window.APP.palette.filter(i => i.label.toLowerCase().includes(q.toLowerCase()));
-        palList.replaceChildren(...items.map((i, idx) => {
-            const li = document.createElement('li');
-            li.setAttribute('role', 'option');
-            li.className = 'pal-item' + (idx === 0 ? ' active' : '');
-            const a = document.createElement('a');
+        const hits = window.APP.palette.filter(i => i.label.toLowerCase().includes(q.toLowerCase()));
+        palList.replaceChildren(...hits.map(i => {
+            const li = mk('li'), a = mk('a', '', i.label);
             a.href = i.href;
-            const ic = document.createElement('i'); ic.className = 'bi ' + i.icon + ' me-2';
-            a.append(ic, i.label);
-            a.addEventListener('click', closePal);
+            a.addEventListener('click', () => pal.close());
             li.append(a);
             return li;
         }));
         sel = 0;
+        mark();
     };
-    // Bootstrap ignores hide() while the fade-in is still running, so wait for 'shown' when needed
-    let palReady = false;
-    const closePal = () => { if (palReady) pal.hide(); else palEl.addEventListener('shown.bs.modal', () => pal.hide(), { once: true }); };
-    palEl.addEventListener('shown.bs.modal', () => { palReady = true; });
-    palEl.addEventListener('hide.bs.modal', () => { palReady = false; });
-    const markSel = () => palItems().forEach((li, i) => li.classList.toggle('active', i === sel));
-    const openPal = () => { palInput.value = ''; renderPal(''); pal.show(); };
-    palEl.addEventListener('shown.bs.modal', () => palInput.focus());
+    const openPal = () => { if (pal.open) return; palInput.value = ''; renderPal(''); pal.showModal(); palInput.focus(); };
     palInput.addEventListener('input', () => renderPal(palInput.value));
     palInput.addEventListener('keydown', e => {
-        const n = palItems().length;
-        if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % n; markSel(); }
-        else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + n) % n; markSel(); }
-        else if (e.key === 'Enter' && n) { e.preventDefault(); palItems()[sel].querySelector('a').click(); }
+        const n = items().length;
+        if (!n) return;
+        if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % n; mark(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + n) % n; mark(); }
+        else if (e.key === 'Enter') { e.preventDefault(); $('a', items()[sel]).click(); }
     });
     addEventListener('keydown', e => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPal(); }

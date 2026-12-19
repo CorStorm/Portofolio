@@ -5,13 +5,13 @@
 ![Voorbeeld van de homepage](docs/preview-hero.webp)
 ![Voorbeeld van de projecten](docs/preview-projects.webp)
 
-Persoonlijke portfolio-website, gebouwd met **PHP, JSON, Tailwind CSS en Bootstrap 5**. Alle inhoud staat in JSON-bestanden en wordt door PHP gerenderd, zonder framework of database.
+Persoonlijke portfolio-website, gebouwd met **PHP, JSON en handgeschreven CSS/JS** (geen framework, geen CDN: het lettertype Bricolage Grotesque wordt lokaal geserveerd). Alle inhoud staat in JSON-bestanden en wordt door PHP gerenderd, zonder database.
 
 ## Features
-- Tweetalig (NL/EN), dark/light mode, responsive, toegankelijkheidslink en `prefers-reduced-motion`
-- Projectfilter, projectvenster dat zijn data ophaalt uit een JSON-API (`api/projects.php`)
+- Tweetalig (NL/EN), licht/donker thema, responsive (telefoon en desktop), skip-link, zichtbare focus en `prefers-reduced-motion`
+- Projectfilter, projectenlijst met voorbeeld bij hover, detailvenster (native `<dialog>`) met data uit de JSON-API-vorm van `api/projects.php`
 - Contactformulier met CSRF-token, honeypot, tijdcheck, rate limit en validatie
-- Snelzoeker (Ctrl/Cmd + K), tech-marquee, SEO-gegevens (Open Graph, JSON-LD)
+- Snelzoeker (Ctrl/Cmd + K), SEO-gegevens (Open Graph, JSON-LD)
 - Drie demo-projecten (zie hieronder)
 
 ## Demo-projecten (`demos/`)
@@ -32,7 +32,7 @@ De site wordt bij elke push automatisch gegenereerd (`build/build.php` rendert d
 Op Pages is er geen PHP-backend. Daarom draaien de demo's volledig in de browser (kanban bewaart in localStorage). Het contactformulier verstuurt via [FormSubmit](https://formsubmit.co) (`contact_endpoint` in `data/profile.json`) een e-mail naar het adres in `profile.json`. Bij de allereerste verzending stuurt FormSubmit een bevestigingsmail; klik daarin op activeren, daarna komen alle berichten binnen. Lukt versturen niet, dan opent het mailprogramma van de bezoeker als terugval. Wissel naar Formspree door een andere URL in `contact_endpoint` te zetten, of laat hem leeg voor alleen de mail-terugval.
 
 ## Lokaal starten (met PHP)
-Vereist PHP 8.1+ en internet (Tailwind, Bootstrap en lettertypen komen via CDN).
+Vereist PHP 8.1+. De hoofdpagina heeft geen internet nodig; alleen de demo-pagina's laden Bootstrap/Tailwind via CDN.
 ```bash
 php -S localhost:8000 router.php
 ```

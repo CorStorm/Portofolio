@@ -1,51 +1,40 @@
-<section id="projects" class="section section-alt">
-    <div class="container">
-        <header class="section-head reveal">
+<section id="projects" class="sec">
+    <div class="wrap sec__grid">
+        <header class="sec__head">
             <h2><?= e(ui('projects_title')) ?></h2>
             <p><?= e(ui('projects_sub')) ?></p>
         </header>
+        <div class="sec__body">
+            <div class="filters" role="group" aria-label="Filter">
+                <button type="button" class="filter is-active" data-filter="all" aria-pressed="true"><?= e(ui('filter_all')) ?></button>
+                <?php foreach ($categories as $cat): ?>
+                    <button type="button" class="filter" data-filter="<?= e($cat) ?>" aria-pressed="false"><?= e(ui('filter_' . $cat)) ?></button>
+                <?php endforeach; ?>
+            </div>
 
-        <div class="flex flex-wrap gap-2 mb-5 reveal" role="group" aria-label="Filter">
-            <button type="button" class="filter-btn active" data-filter="all"><?= e(ui('filter_all')) ?></button>
-            <?php foreach ($categories as $cat): ?>
-                <button type="button" class="filter-btn" data-filter="<?= e($cat) ?>"><?= e(ui('filter_' . $cat)) ?></button>
-            <?php endforeach; ?>
-        </div>
-
-        <div class="row g-4" id="projectGrid">
-            <?php foreach ($projects as $i => $p): ?>
-                <div class="col-md-6 col-lg-4 project-item reveal" data-category="<?= e($p['category']) ?>" style="--d:<?= $i * 80 ?>ms">
-                    <article class="glass project-card h-100 hover-lift d-flex flex-column">
-                        <div class="project-thumb">
-                            <?php if (!empty($p['image']) && is_file(__DIR__ . '/../' . $p['image'])): ?>
-                                <img src="<?= e(root() . $p['image']) ?>" alt="<?= e(t($p['title'])) ?>" loading="lazy" width="1200" height="750">
-                            <?php else: ?>
-                                <div class="icon-box" aria-hidden="true"><i class="bi <?= e($p['icon']) ?>"></i></div>
-                            <?php endif; ?>
+            <ul class="projects" id="projectGrid">
+                <?php foreach ($projects as $p):
+                    $img = (!empty($p['image']) && is_file(__DIR__ . '/../' . $p['image'])) ? root() . $p['image'] : '';
+                    $demo = safe_demo((string) ($p['demo'] ?? '')); ?>
+                    <li class="proj" data-category="<?= e($p['category']) ?>"<?= $img ? ' data-img="' . e($img) . '"' : '' ?>>
+                        <?php if ($img): ?><img class="proj__thumb" src="<?= e($img) ?>" alt="" loading="lazy" width="1200" height="750"><?php endif; ?>
+                        <span class="proj__year"><?= e($p['year']) ?></span>
+                        <div class="proj__main">
+                            <h3><button type="button" class="proj__title js-project" data-id="<?= e($p['id']) ?>"><?= e(t($p['title'])) ?><?= icon('arrow-up-right') ?></button></h3>
+                            <p class="proj__sum"><?= e(t($p['summary'])) ?></p>
+                            <ul class="tags">
+                                <?php if (!empty($p['ai'])): ?><li class="tag tag--ai"><?= e(ui('ai_badge')) ?></li><?php endif; ?>
+                                <?php foreach ($p['tags'] as $tag): ?><li class="tag"><?= e($tag) ?></li><?php endforeach; ?>
+                            </ul>
                         </div>
-                        <div class="project-body d-flex flex-column flex-grow-1">
-                        <div class="text-sm font-mono mb-1 opacity-60"><?= e($p['year']) ?></div>
-                        <h3 class="h5 fw-bold"><?= e(t($p['title'])) ?></h3>
-                        <p class="opacity-75 text-sm flex-grow-1"><?= e(t($p['summary'])) ?></p>
-                        <div class="flex flex-wrap gap-2 mb-3">
-                            <?php if (!empty($p['ai'])): ?><span class="chip chip-sm" style="border-color:var(--accent-text)"><i class="bi bi-stars me-1"></i><?= e(ui('ai_badge')) ?></span><?php endif; ?>
-                            <?php foreach ($p['tags'] as $tag): ?>
-                                <span class="chip chip-sm"><?= e($tag) ?></span>
-                            <?php endforeach; ?>
-                        </div>
-                        <div class="d-flex gap-2 flex-wrap">
-                        <?php if ($d = safe_demo((string) ($p['demo'] ?? ''))): ?>
-                            <a class="btn btn-primary btn-sm rounded-pill px-3" href="<?= e(root() . $d) ?>"><i class="bi bi-play-fill me-1"></i><?= e(ui('demo')) ?></a>
+                        <?php if ($demo): ?>
+                            <a class="proj__demo btn btn--line" href="<?= e(root() . $demo) ?>"><?= e(ui('demo')) ?><?= icon('arrow-up-right') ?></a>
                         <?php endif; ?>
-                        <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3 js-project" data-id="<?= e($p['id']) ?>">
-                            <?= e(ui('details')) ?> <i class="bi bi-arrow-up-right ms-1"></i>
-                        </button>
-                        </div>
-                        </div>
-                    </article>
-                </div>
-            <?php endforeach; ?>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+            <p class="note"><?= e(ui('ai_note')) ?></p>
         </div>
-        <p class="text-center text-sm opacity-60 mt-4 reveal"><?= e(ui('ai_note')) ?></p>
     </div>
 </section>
+<div class="peek" id="peek" aria-hidden="true"><img alt="" width="1200" height="750"></div>

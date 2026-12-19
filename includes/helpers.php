@@ -142,3 +142,9 @@ function project_public(array $p): array
         'ai' => !empty($p['ai']), 'repo' => safe_url((string) ($p['repo'] ?? '')),
     ];
 }
+
+/** Inline SVG icon from the sprite in index.php (stroke icons, inherits currentColor). */
+function icon(string $name): string
+{
+    return '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-' . e($name) . '"/></svg>';
+}
