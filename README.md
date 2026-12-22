@@ -5,14 +5,14 @@
 ![Voorbeeld van de homepage](docs/preview-hero.webp)
 ![Voorbeeld van de projecten](docs/preview-projects.webp)
 
-Persoonlijke portfolio-website, gebouwd met **PHP, JSON en handgeschreven CSS/JS** (geen framework, geen CDN: het lettertype Bricolage Grotesque wordt lokaal geserveerd). Alle inhoud staat in JSON-bestanden en wordt door PHP gerenderd, zonder database.
+Persoonlijke portfolio-website, gebouwd met **PHP, JSON, WebGL en handgeschreven CSS/JS**, zonder framework, database of CDN. Alle inhoud staat in JSON-bestanden en wordt door PHP gerenderd.
 
 ## Features
-- Tweetalig (NL/EN), donker/licht thema, responsive (telefoon en desktop), skip-link, zichtbare focus en `prefers-reduced-motion`
-- Projectfilter, projectkaarten die over elkaar stapelen, detailvenster (native `<dialog>`) met data uit de JSON-API-vorm van `api/projects.php`
+- **Wind in de hero** (`assets/js/wind.js`): een WebGL-simulatie die om de letters van de naam stroomt, gevoed door de actuele wind in Monster via [Open-Meteo](https://open-meteo.com/). Bezoekers kunnen zelf doorschuiven tot windkracht 12. Zonder verbinding start hij op een vaste stand; bij `prefers-reduced-motion` staat het beeld stil
+- **Projectpagina's** (`project.php`) met werking, een fragment uit de echte broncode en de live demo in de pagina. Een project krijgt een eigen pagina zodra het `how` en `code` heeft in `data/projects.json`
+- Vacature plakken op de homepage en direct vergelijken met de skills
+- Tweetalig (NL/EN), donker en licht thema, snelzoeker (Ctrl/Cmd + K), vloeiende overgangen tussen pagina's
 - Contactformulier met CSRF-token, honeypot, tijdcheck, rate limit en validatie
-- Snelzoeker (Ctrl/Cmd + K), SEO-gegevens (Open Graph, JSON-LD)
-- Drie demo-projecten (zie hieronder)
 
 ## Demo-projecten (`demos/`)
 | Demo | Wat het laat zien |
@@ -32,7 +32,7 @@ De site wordt bij elke push automatisch gegenereerd (`build/build.php` rendert d
 Op Pages is er geen PHP-backend. Daarom draaien de demo's volledig in de browser (kanban bewaart in localStorage). Het contactformulier verstuurt via [FormSubmit](https://formsubmit.co) (`contact_endpoint` in `data/profile.json`) een e-mail naar het adres in `profile.json`. Bij de allereerste verzending stuurt FormSubmit een bevestigingsmail; klik daarin op activeren, daarna komen alle berichten binnen. Lukt versturen niet, dan opent het mailprogramma van de bezoeker als terugval. Wissel naar Formspree door een andere URL in `contact_endpoint` te zetten, of laat hem leeg voor alleen de mail-terugval.
 
 ## Lokaal starten (met PHP)
-Vereist PHP 8.1+. De hoofdpagina heeft geen internet nodig; alleen de demo-pagina's laden Bootstrap/Tailwind via CDN.
+Vereist PHP 8.1+. CSS, JS, iconen en lettertype staan in de repo; alleen de actuele wind komt van internet.
 ```bash
 php -S localhost:8000 router.php
 ```
@@ -43,13 +43,14 @@ Alles zit in `data/`: `profile.json`, `skills.json`, `experience.json`, `educati
 
 ## Structuur
 ```
-index.php        pagina-opbouw
-partials/        secties (hero, about, skills, ...)
-includes/        helpers (taal, escaping, CSRF, JSON-responses)
+index.php        homepage
+project.php      projectpagina
+partials/        secties (hero, projects, about, ...)
+includes/        helpers, gedeelde layout
 api/             projects.php, contact.php
 demos/           kanban, dashboard, match
 data/            alle content als JSON
-assets/          css, js, img, cv.pdf
+assets/          css, js, fonts, img, cv.pdf
 build/           statische build voor GitHub Pages
 storage/         ontvangen berichten (niet in git)
 ```

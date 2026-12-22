@@ -6,13 +6,13 @@
 
     const chips = (list, cls) => {
         const wrap = document.createElement('div');
-        wrap.className = 'flex flex-wrap gap-2';
-        list.forEach(t => { const s = document.createElement('span'); s.className = 'chip ' + cls; s.textContent = t; wrap.append(s); });
+        wrap.className = 'tags';
+        list.forEach(t => { const s = document.createElement('span'); s.className = 'tag ' + cls; s.textContent = t; wrap.append(s); });
         return wrap;
     };
     const block = (title, node) => {
         const h = document.createElement('div');
-        h.className = 'text-xs uppercase tracking-wider opacity-60 mt-4 mb-2';
+        h.className = 'lbl';
         h.textContent = title;
         out.append(h, node);
     };
@@ -50,16 +50,21 @@
             if (!d || !d.ok) throw new Error();
             out.replaceChildren();
             const score = document.createElement('div');
-            score.className = 'stat-num';
+            score.className = 'score';
             score.textContent = d.score === null ? '-' : d.score + '%';
             const lbl = document.createElement('div');
-            lbl.className = 'opacity-70 text-sm';
+            lbl.className = 'muted';
             lbl.textContent = d.score === null ? 'Geen bekende technologieën gevonden in de tekst.' : 'van de herkende technologieën uit de vacature heb ik ervaring mee';
             out.append(score, lbl);
-            if (d.matched.length) block('Dit heb ik', chips(d.matched, ''));
-            if (d.missing.length) block('Hier ben ik nog niet sterk in (leergierig!)', chips(d.missing, 'opacity-60'));
+            if (d.matched.length) block('Dit heb ik', chips(d.matched, 'tag--hit'));
+            if (d.missing.length) block('Hier ben ik nog niet sterk in (leergierig!)', chips(d.missing, 'tag--miss'));
         } catch {
             out.textContent = 'Plak minimaal 20 tekens en probeer het opnieuw.';
         }
     });
+
+    // Text pasted on the homepage arrives through sessionStorage: analyse it right away
+    let pasted = '';
+    try { pasted = sessionStorage.getItem('vacancy') || ''; sessionStorage.removeItem('vacancy'); } catch (e) { /* storage blocked */ }
+    if (pasted) { $('#vac').value = pasted; $('#matchForm').requestSubmit(); }
 })();

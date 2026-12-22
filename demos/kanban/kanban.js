@@ -63,15 +63,15 @@
             const b = document.createElement('button');
             b.type = 'button';
             b.setAttribute('aria-label', label);
-            b.innerHTML = `<i class="bi ${icon}"></i>`;
+            b.innerHTML = `<svg class="i" aria-hidden="true" focusable="false"><use href="#i-${icon}"/></svg>`;
             b.addEventListener('click', fn);
             return b;
         };
         const i = COLS.indexOf(col);
         li.append(txt);
-        if (i > 0) li.append(mkBtn('bi-chevron-left', 'Verplaats naar links', () => call({ action: 'move', id: c.id, column: COLS[i - 1], index: 999 })));
-        if (i < 2) li.append(mkBtn('bi-chevron-right', 'Verplaats naar rechts', () => call({ action: 'move', id: c.id, column: COLS[i + 1], index: 999 })));
-        li.append(mkBtn('bi-trash', 'Verwijderen', () => call({ action: 'delete', id: c.id })));
+        if (i > 0) li.append(mkBtn('chevron-left', 'Verplaats naar links', () => call({ action: 'move', id: c.id, column: COLS[i - 1], index: 999 })));
+        if (i < 2) li.append(mkBtn('chevron-right', 'Verplaats naar rechts', () => call({ action: 'move', id: c.id, column: COLS[i + 1], index: 999 })));
+        li.append(mkBtn('trash', 'Verwijderen', () => call({ action: 'delete', id: c.id })));
 
         li.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', String(c.id)); li.classList.add('dragging'); });
         li.addEventListener('dragend', () => li.classList.remove('dragging'));

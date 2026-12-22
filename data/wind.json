@@ -1,0 +1,64 @@
+{
+  "force": {
+    "nl": "Windkracht",
+    "en": "Wind force"
+  },
+  "names": {
+    "nl": [
+      "windstil",
+      "heel zwak",
+      "zwak",
+      "matig",
+      "matig",
+      "vrij krachtig",
+      "krachtig",
+      "hard",
+      "stormachtig",
+      "storm",
+      "zware storm",
+      "zeer zware storm",
+      "orkaan"
+    ],
+    "en": [
+      "calm",
+      "light air",
+      "light breeze",
+      "gentle breeze",
+      "moderate breeze",
+      "fresh breeze",
+      "strong breeze",
+      "near gale",
+      "gale",
+      "strong gale",
+      "storm",
+      "violent storm",
+      "hurricane"
+    ]
+  },
+  "dirs": {
+    "nl": [
+      "noorden",
+      "noordoosten",
+      "oosten",
+      "zuidoosten",
+      "zuiden",
+      "zuidwesten",
+      "westen",
+      "noordwesten"
+    ],
+    "en": [
+      "north",
+      "northeast",
+      "east",
+      "southeast",
+      "south",
+      "southwest",
+      "west",
+      "northwest"
+    ]
+  },
+  "now": {
+    "nl": "Zo waait het nu in Monster, uit het {dir}.",
+    "en": "This is the wind in Monster right now, from the {dir}."
+  }
+}
