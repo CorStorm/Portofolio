@@ -1,13 +1,9 @@
-<section id="contact" class="sec">
-    <div class="wrap sec__grid">
-        <header class="sec__head">
-            <h2><?= e(ui('contact_title')) ?></h2>
-            <p><?= e(ui('contact_sub')) ?></p>
-        </header>
-        <div class="sec__body contact">
-            <?php if (!empty($profile['email'])): ?>
-                <p class="contact__mail"><span><?= e(ui('email_label')) ?></span><a href="mailto:<?= e($profile['email']) ?>"><?= e($profile['email']) ?></a></p>
-            <?php endif; ?>
+<section id="contact" class="sec wrap">
+    <h2 class="display"><?= e(ui('contact_title')) ?></h2>
+    <?php if (!empty($profile['email'])): ?><a class="mail" href="mailto:<?= e($profile['email']) ?>"><?= e($profile['email']) ?></a><?php endif; ?>
+    <div class="split">
+        <p class="contact__sub"><?= e(ui('contact_sub')) ?></p>
+        <div>
             <?php $fsAction = STATIC_BUILD ? str_replace('/ajax/', '/', (string) ($profile['contact_endpoint'] ?? '')) : ''; ?>
             <form id="contactForm" class="form" novalidate<?= $fsAction ? ' action="' . e($fsAction) . '" method="POST"' : '' ?>>
                 <?php if (!STATIC_BUILD): ?><input type="hidden" name="csrf" value="<?= e($csrf) ?>"><?php else: ?>
@@ -35,7 +31,7 @@
                     <textarea id="cMessage" name="message" rows="5" required minlength="10" maxlength="2000"></textarea>
                     <span class="field__err" role="alert"></span>
                 </div>
-                <button type="submit" class="btn btn--accent" id="cSubmit"><span><?= e(ui('f_send')) ?></span><?= icon('arrow-right') ?></button>
+                <button type="submit" class="btn btn--accent" id="cSubmit"><span><?= e(ui('f_send')) ?></span></button>
             </form>
         </div>
     </div>

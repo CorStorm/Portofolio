@@ -111,13 +111,41 @@ function root(): string
     return STATIC_BUILD ? ($GLOBALS['STATIC_ROOT'] ?? '') : '';
 }
 
-/** URL that switches the language: ?lang=xx on a PHP host, /en/ or ../ in a static build. */
+/** Homepage of the current language, relative to the current page. */
+function home_url(): string
+{
+    return STATIC_BUILD ? ((root() . (lang() === 'en' ? 'en/' : '')) ?: './') : 'index.php';
+}
+
+/** Project page: project.php?id=x on a PHP host, projects/x/ in a static build. */
+function project_url(string $id): string
+{
+    return STATIC_BUILD ? home_url() . 'projects/' . $id . '/' : 'project.php?id=' . rawurlencode($id);
+}
+
+/** The current page in the other language: ?lang=xx on a PHP host, with or without en/ in a static build. */
 function lang_url(string $to): string
 {
     if (!STATIC_BUILD) {
-        return '?lang=' . $to;
+        return '?' . http_build_query(['lang' => $to] + $_GET);
     }
-    return $to === 'nl' ? (root() ?: './') : root() . 'en/';
+    return (root() . ($to === 'en' ? 'en/' : '') . ($GLOBALS['STATIC_PATH'] ?? '')) ?: './';
+}
+
+/** Lines of a repository file from the first one containing $from up to the next one containing $to, without shared indentation. */
+function code_excerpt(string $file, string $from, string $to): string
+{
+    $out = [];
+    foreach (file(BASE_DIR . '/' . $file, FILE_IGNORE_NEW_LINES) as $line) {
+        if (!$out && !str_contains($line, $from)) { continue; }
+        $out[] = $line;
+        if (str_contains($line, $to)) {
+            $indent = min(array_map(static fn($l) => trim($l) === '' ? PHP_INT_MAX : strspn($l, ' '), $out));
+            return implode("\n", array_map(static fn($l) => substr($l, $indent), $out));
+        }
+    }
+    // Fail the build instead of publishing a page without its code
+    throw new RuntimeException("Code excerpt not found in $file");
 }
 
 /** Project data as the API returns it (also embedded in the page so no request is needed). */

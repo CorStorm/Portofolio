@@ -62,4 +62,9 @@
             out.textContent = 'Plak minimaal 20 tekens en probeer het opnieuw.';
         }
     });
+
+    // Text pasted on the homepage arrives through sessionStorage: analyse it right away
+    let pasted = '';
+    try { pasted = sessionStorage.getItem('vacancy') || ''; sessionStorage.removeItem('vacancy'); } catch (e) { /* storage blocked */ }
+    if (pasted) { $('#vac').value = pasted; $('#matchForm').requestSubmit(); }
 })();

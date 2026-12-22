@@ -1,5 +1,70 @@
 [
   {
+    "id": "woning-dashboard-demo",
+    "category": "web",
+    "year": "2026",
+    "ai": true,
+    "demo": "demos/dashboard/",
+    "title": {
+      "nl": "Woningdashboard (demo)",
+      "en": "Listings dashboard (demo)"
+    },
+    "summary": {
+      "nl": "Interactief dashboard met filters, KPI's, grafiekjes en sorteerbare tabel op voorbeelddata.",
+      "en": "Interactive dashboard with filters, KPIs, charts and a sortable table on sample data."
+    },
+    "description": {
+      "nl": "Demo met verzonnen voorbeelddata (geen echte woningen). Op een PHP-host aggregeert een PHP-API de data; op GitHub Pages gebeurt hetzelfde in de browser. Geïnspireerd op het type werk dat ik bij Treehouse deed. Gebouwd met AI-assisted coding.",
+      "en": "Demo with made-up sample data (no real listings). On a PHP host a PHP API aggregates the data; on GitHub Pages the same happens in the browser. Inspired by the kind of work I did at Treehouse. Built with AI-assisted coding."
+    },
+    "tags": [
+      "PHP",
+      "JSON",
+      "JavaScript"
+    ],
+    "icon": "bi-bar-chart-line",
+    "link": "",
+    "repo": "",
+    "image": "assets/img/projects/dashboard.webp",
+    "how": [
+      {
+        "title": {
+          "nl": "Eén vraag, twee uitvoeringen",
+          "en": "One query, two implementations"
+        },
+        "text": {
+          "nl": "Filters en sortering worden één query. Op een PHP-host beantwoordt een API die, op GitHub Pages doet een functie in de browser precies hetzelfde.",
+          "en": "Filters and sorting become one query. On a PHP host an API answers it, on GitHub Pages a function in the browser does exactly the same."
+        }
+      },
+      {
+        "title": {
+          "nl": "Alles rekent mee",
+          "en": "Every number follows the filter"
+        },
+        "text": {
+          "nl": "De kerncijfers en grafieken worden berekend over de gefilterde woningen, niet over de hele set. Kies een stad en elk getal verandert mee.",
+          "en": "Key figures and charts are calculated over the filtered listings, not the full set. Pick a city and every number changes with it."
+        }
+      },
+      {
+        "title": {
+          "nl": "Sorteren met toetsenbord",
+          "en": "Sort with the keyboard"
+        },
+        "text": {
+          "nl": "De kolomkoppen zijn echte knoppen die aan een schermlezer doorgeven welke kolom gesorteerd is en in welke richting.",
+          "en": "The column headers are real buttons that tell a screen reader which column is sorted and in which direction."
+        }
+      }
+    ],
+    "code": {
+      "file": "demos/dashboard/dashboard.js",
+      "from": "const rows = all.filter",
+      "to": "const n = rows.length"
+    }
+  },
+  {
     "id": "vacature-match",
     "category": "automation",
     "year": "2026",
@@ -25,36 +90,44 @@
     "icon": "bi-bullseye",
     "link": "",
     "repo": "",
-    "image": "assets/img/projects/match.webp"
-  },
-  {
-    "id": "woning-dashboard-demo",
-    "category": "web",
-    "year": "2026",
-    "ai": true,
-    "demo": "demos/dashboard/",
-    "title": {
-      "nl": "Woningdashboard (demo)",
-      "en": "Listings dashboard (demo)"
-    },
-    "summary": {
-      "nl": "Interactief dashboard met filters, KPI's, grafiekjes en sorteerbare tabel op voorbeelddata.",
-      "en": "Interactive dashboard with filters, KPIs, charts and a sortable table on sample data."
-    },
-    "description": {
-      "nl": "Demo met verzonnen voorbeelddata (geen echte woningen). Op een PHP-host aggregeert een PHP-API de data; op GitHub Pages gebeurt hetzelfde in de browser. Geïnspireerd op het type werk dat ik bij Treehouse deed. Gebouwd met AI-assisted coding.",
-      "en": "Demo with made-up sample data (no real listings). On a PHP host a PHP API aggregates the data; on GitHub Pages the same happens in the browser. Inspired by the kind of work I did at Treehouse. Built with AI-assisted coding."
-    },
-    "tags": [
-      "PHP",
-      "JSON",
-      "JavaScript",
-      "Bootstrap"
+    "image": "assets/img/projects/match.webp",
+    "how": [
+      {
+        "title": {
+          "nl": "Hele woorden herkennen",
+          "en": "Recognise whole words"
+        },
+        "text": {
+          "nl": "De tekst wordt vergeleken met een lijst schrijfwijzen per skill: \"js\" telt als JavaScript, \"mariadb\" als MySQL. Alleen hele woorden tellen, dus \"java\" is geen JavaScript.",
+          "en": "The text is compared with a list of spellings per skill: \"js\" counts as JavaScript, \"mariadb\" as MySQL. Only whole words count, so \"java\" is not JavaScript."
+        }
+      },
+      {
+        "title": {
+          "nl": "Ook zoeken naar wat ontbreekt",
+          "en": "Look for what is missing too"
+        },
+        "text": {
+          "nl": "Een tweede lijst bevat technologieën die ik nog niet beheers. Komen die in de vacature voor, dan staan ze gewoon in het resultaat.",
+          "en": "A second list holds technologies I don't master yet. If the vacancy mentions them, they simply show up in the result."
+        }
+      },
+      {
+        "title": {
+          "nl": "Een eerlijk percentage",
+          "en": "An honest percentage"
+        },
+        "text": {
+          "nl": "De score is het aantal skills dat ik heb, gedeeld door alle herkende technologieën. Staat er niets bekends in de tekst, dan komt er geen score.",
+          "en": "The score is the number of skills I have divided by all recognised technologies. If nothing in the text is known, there is no score."
+        }
+      }
     ],
-    "icon": "bi-bar-chart-line",
-    "link": "",
-    "repo": "",
-    "image": "assets/img/projects/dashboard.webp"
+    "code": {
+      "file": "demos/match/match.js",
+      "from": "function localMatch",
+      "to": "return { ok: true"
+    }
   },
   {
     "id": "kanban-bord",
@@ -76,13 +149,114 @@
     },
     "tags": [
       "PHP",
-      "JavaScript",
-      "Tailwind CSS"
+      "JavaScript"
     ],
     "icon": "bi-kanban",
     "link": "",
     "repo": "",
-    "image": "assets/img/projects/kanban.webp"
+    "image": "assets/img/projects/kanban.webp",
+    "how": [
+      {
+        "title": {
+          "nl": "Slepen of knoppen",
+          "en": "Drag or use buttons"
+        },
+        "text": {
+          "nl": "Een kaart verplaatsen kan door te slepen, maar ook met pijlknoppen. Zo werkt het bord met muis, toetsenbord en op een telefoon.",
+          "en": "You can move a card by dragging, but also with arrow buttons. That way the board works with a mouse, a keyboard and on a phone."
+        }
+      },
+      {
+        "title": {
+          "nl": "Dezelfde regels aan beide kanten",
+          "en": "The same rules on both sides"
+        },
+        "text": {
+          "nl": "De PHP-API en de browserversie controleren allebei op maximaal 40 kaarten van 120 tekens en op een geldige kolom.",
+          "en": "The PHP API and the browser version both check for at most 40 cards of 120 characters and a valid column."
+        }
+      },
+      {
+        "title": {
+          "nl": "Jouw bord blijft van jou",
+          "en": "Your board stays yours"
+        },
+        "text": {
+          "nl": "Op een PHP-host bewaart de sessie je bord, op GitHub Pages de localStorage van je browser. Niemand anders ziet het.",
+          "en": "On a PHP host the session keeps your board, on GitHub Pages your browser's localStorage does. Nobody else sees it."
+        }
+      }
+    ],
+    "code": {
+      "file": "demos/kanban/kanban.js",
+      "from": "} else if (p.action === 'move')",
+      "to": ".splice(Math.min"
+    }
+  },
+  {
+    "id": "portfolio-site",
+    "category": "web",
+    "year": "2026",
+    "title": {
+      "nl": "Deze portfolio-website",
+      "en": "This portfolio website"
+    },
+    "summary": {
+      "nl": "De wind op de homepage is echt: een simulatie die om de letters stroomt, gevoed door het weer in Monster.",
+      "en": "The wind on the homepage is real: a simulation that flows around the letters, fed by the weather in Monster."
+    },
+    "description": {
+      "nl": "Alle inhoud komt uit JSON-bestanden en wordt door PHP gerenderd, zonder framework. Dezelfde code draait op een PHP-host en wordt voor GitHub Pages omgezet naar statische pagina's. Gebouwd met AI-assisted coding.",
+      "en": "All content comes from JSON files rendered by PHP, without a framework. The same code runs on a PHP host and is turned into static pages for GitHub Pages. Built with AI-assisted coding."
+    },
+    "tags": [
+      "PHP",
+      "JSON",
+      "JavaScript",
+      "WebGL"
+    ],
+    "icon": "bi-window-desktop",
+    "link": "",
+    "repo": "",
+    "image": "assets/img/projects/portfolio.webp",
+    "ai": true,
+    "how": [
+      {
+        "title": {
+          "nl": "De wind ophalen",
+          "en": "Fetch the wind"
+        },
+        "text": {
+          "nl": "De site vraagt windsnelheid en richting in Monster op bij Open-Meteo. Lukt dat niet, dan start de simulatie op een vaste stand en claimt de pagina niets over het weer.",
+          "en": "The site asks Open-Meteo for the wind speed and direction in Monster. If that fails, the simulation starts at a fixed setting and the page claims nothing about the weather."
+        }
+      },
+      {
+        "title": {
+          "nl": "Om de letters heen",
+          "en": "Around the letters"
+        },
+        "text": {
+          "nl": "De letters worden een raster met de afstand tot de dichtstbijzijnde rand. Vlak bij een letter wordt de stroming afgevlakt, zodat de wind erlangs buigt en er niet doorheen gaat.",
+          "en": "The letters become a grid with the distance to the nearest edge. Close to a letter the flow is flattened, so the wind bends along it instead of going through."
+        }
+      },
+      {
+        "title": {
+          "nl": "Tekenen met WebGL",
+          "en": "Draw with WebGL"
+        },
+        "text": {
+          "nl": "De videokaart tekent de strepen als één lijst lijnstukken. Op een traag apparaat worden het er vanzelf minder, en wie minder beweging wil krijgt een stilstaand beeld.",
+          "en": "The graphics card draws the streaks as a single list of line segments. Slow devices automatically get fewer, and people who prefer less motion get a still image."
+        }
+      }
+    ],
+    "code": {
+      "file": "assets/js/wind.js",
+      "from": "// Near an obstacle",
+      "to": "psi[n] = s;"
+    }
   },
   {
     "id": "woning-scraper",
@@ -132,33 +306,5 @@
     "icon": "bi-speedometer2",
     "link": "",
     "repo": ""
-  },
-  {
-    "id": "portfolio-site",
-    "category": "web",
-    "year": "2026",
-    "title": {
-      "nl": "Deze portfolio-website",
-      "en": "This portfolio website"
-    },
-    "summary": {
-      "nl": "Dynamische portfolio met PHP, JSON-data, Tailwind CSS en Bootstrap.",
-      "en": "Dynamic portfolio built with PHP, JSON data, Tailwind CSS and Bootstrap."
-    },
-    "description": {
-      "nl": "Alle content komt uit JSON-bestanden en wordt door PHP gerenderd. Met tweetaligheid (NL/EN), dark mode, projectfilter, snelzoeker en een contactformulier. Op een PHP-host met CSRF, honeypot en rate limiting; op GitHub Pages wordt de site tijdens het deployen statisch gegenereerd.",
-      "en": "All content comes from JSON files rendered by PHP. Includes bilingual support (NL/EN), dark mode, project filter, command palette and a contact form. On a PHP host with CSRF, honeypot and rate limiting; on GitHub Pages the site is generated statically during deploy."
-    },
-    "tags": [
-      "PHP",
-      "JSON",
-      "Tailwind CSS",
-      "Bootstrap",
-      "JavaScript"
-    ],
-    "icon": "bi-window-desktop",
-    "link": "",
-    "repo": "",
-    "image": "assets/img/projects/portfolio.webp"
   }
 ]

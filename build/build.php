@@ -52,6 +52,14 @@ echo "Building static site:\n";
 
 write($dist . '/index.html', render($root . '/index.php', 'nl', ''));
 write($dist . '/en/index.html', render($root . '/index.php', 'en', '../'));
+foreach (json_decode(file_get_contents($root . '/data/projects.json'), true) as $p) {
+    if (empty($p['how'])) { continue; }
+    $_GET = ['id' => $p['id']];
+    $GLOBALS['STATIC_PATH'] = 'projects/' . $p['id'] . '/';
+    write($dist . '/projects/' . $p['id'] . '/index.html', render($root . '/project.php', 'nl', '../../'));
+    write($dist . '/en/projects/' . $p['id'] . '/index.html', render($root . '/project.php', 'en', '../../../'));
+}
+unset($GLOBALS['STATIC_PATH']);
 foreach (['kanban', 'dashboard', 'match'] as $demo) {
     write($dist . "/demos/$demo/index.html", render($root . "/demos/$demo/index.php", 'nl', '../../'));
     foreach (glob($root . "/demos/$demo/*.js") as $js) {

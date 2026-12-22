@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__ . '/helpers.php';
+require_once __DIR__ . '/layout.php';
 
 /** Shared header for the demo pages (demos/<name>/index.php); same design system as the main page. */
 function demo_head(string $title, string $subtitle): void
@@ -10,17 +10,8 @@ function demo_head(string $title, string $subtitle): void
 <!DOCTYPE html>
 <html lang="<?= e(ui('html_lang')) ?>" data-theme="dark">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($title) ?> · <?= e($profile['name']) ?></title>
-    <meta name="description" content="<?= e($subtitle) ?>">
-    <meta name="theme-color" content="#090d0e">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23101417'/%3E%3Cpath d='M64 33a24 24 0 1 0 0 34' fill='none' stroke='%23ffc700' stroke-width='11' stroke-linecap='round'/%3E%3C/svg%3E">
-    <script>
-        (function () { try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch (e) {} })();
-    </script>
-    <link rel="preload" href="../../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link href="../../assets/css/site.css" rel="stylesheet">
+    <?php head_tags($title . ', ' . $profile['name'], $subtitle, '../../'); ?>
+    <script>if (self !== top) document.documentElement.classList.add('embed'); // shown inside a project page</script>
     <link href="../../assets/css/demo.css" rel="stylesheet">
 </head>
 <body>
@@ -29,7 +20,6 @@ function demo_head(string $title, string $subtitle): void
     <div class="wrap nav__in">
         <a class="back" href="../../"><?= icon('arrow-left') ?><?= e($profile['name']) ?></a>
         <div class="nav__tools">
-            <span class="tag tag--ai"><?= e(ui('ai_badge')) ?></span>
             <button type="button" class="icon-btn" id="themeToggle" aria-label="<?= e(ui('theme')) ?>"><span class="when-light"><?= icon('moon') ?></span><span class="when-dark"><?= icon('sun') ?></span></button>
         </div>
     </div>
@@ -59,6 +49,7 @@ function demo_foot(string $script): void
         try { localStorage.setItem('theme', n); } catch (e) {}
     });
 </script>
+<script>addEventListener('storage', function (e) { if (e.key === 'theme' && e.newValue) document.documentElement.dataset.theme = e.newValue; }); // follow the page around an embedded demo</script>
 <script src="<?= e($script) ?>"></script>
 </body>
 </html>
